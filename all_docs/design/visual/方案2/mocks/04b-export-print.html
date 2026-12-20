@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>交付 · 印刷路径 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .steps3 .panel.on { border-color: var(--accent); background: var(--accent-muted); }
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width:800px){ .steps3,.spec-grid{ grid-template-columns:1fr; } }
+    .readme {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 12px;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <a class="btn btn-ghost" href="04-export.html">4K 路径</a>
+        <a class="btn btn-ghost" href="01-studio.html">← 创作</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html" aria-current="page">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">印刷最小包</h1>
+      <p class="page-desc">类型已选印刷 · 规格确认 · 将生成像素图 + 印刷说明.txt（RGB，须印前转 CMYK）</p>
+      <div class="steps3">
+        <div class="panel"><strong style="font-family:var(--font-ui)">1 · 类型</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">印刷 @300dpi</p></div>
+        <div class="panel on"><strong style="font-family:var(--font-ui)">2 · 规格</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">A4 竖 · 自定义可选</p></div>
+        <div class="panel"><strong style="font-family:var(--font-ui)">3 · 执行</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">入队并写说明包</p></div>
+      </div>
+      <div class="spec-grid">
+        <div class="panel">
+          <div class="field">
+            <label>尺寸模板</label>
+            <select><option selected>A4 竖 210×297 mm</option><option>A3 竖</option><option>自定义 mm</option></select>
+          </div>
+          <div class="field">
+            <label>计算像素</label>
+            <input value="2480 × 3508 px" readonly />
+          </div>
+          <div class="field">
+            <label>主资产</label>
+            <input value="v3 · assets/raw/….png" readonly />
+          </div>
+          <button type="button" class="btn btn-primary">确认入队印刷导出</button>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-family:var(--font-ui);font-size:13px">印刷说明.txt 预览</h3>
+          <div class="readme">XFAiImageAgent 印刷最小包
+尺寸: 210 × 297 mm (A4 竖)
+分辨率: 300 dpi
+像素: 2480 × 3508
+色彩: sRGB（印刷请印前转换为 CMYK）
+出血/裁切: Wave1 不含，见 W1.5
+源版本: v3 / seed 482910</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

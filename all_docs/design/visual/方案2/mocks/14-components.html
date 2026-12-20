@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>组件标本 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .sec { margin-bottom: 28px; }
+    .sec h2 { font-family: var(--font-ui); font-size: 14px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="index.html">总览</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="14-components.html" aria-current="page">组件标本</a>
+      <a href="09-states.html">状态</a>
+      <a href="10-adaptive.html">自适应</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">组件标本</h1>
+      <p class="page-desc">方案2 token 下的控件一览 · 供实现与 StyleSeed 对照</p>
+
+      <div class="sec">
+        <h2>按钮</h2>
+        <div class="row">
+          <button class="btn btn-primary">主要</button>
+          <button class="btn btn-secondary">次要</button>
+          <button class="btn btn-ghost">幽灵</button>
+          <button class="btn btn-danger">危险</button>
+          <button class="btn btn-primary" disabled>禁用</button>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>状态 Pill</h2>
+        <div class="row">
+          <span class="pill pill-ok">就绪</span>
+          <span class="pill pill-run">执行中</span>
+          <span class="pill pill-wait">排队</span>
+          <span class="pill pill-fail">失败</span>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>表单</h2>
+        <div class="panel" style="max-width:400px">
+          <div class="field"><label>文本</label><input placeholder="占位" /></div>
+          <div class="field"><label>下拉</label><select><option>选项 A</option><option>选项 B</option></select></div>
+          <div class="field"><label>多行</label><textarea rows="3"></textarea></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>进度</h2>
+        <div class="progress" style="max-width:320px"><span style="width:70%"></span></div>
+      </div>
+      <div class="sec">
+        <h2>色板</h2>
+        <div class="row">
+          <div style="width:48px;height:48px;border-radius:6px;background:#0d5c63" title="accent"></div>
+          <div style="width:48px;height:48px;border-radius:6px;background:#eef0f3;border:1px solid #d5d9e0" title="app"></div>
+          <div style="width:48px;height:48px;border-radius:6px;background:#ffffff;border:1px solid #d5d9e0" title="panel"></div>
+          <div style="width:48px;height:48px;border-radius:6px;background:#1a7f4f" title="ok"></div>
+          <div style="width:48px;height:48px;border-radius:6px;background:#b42318" title="danger"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

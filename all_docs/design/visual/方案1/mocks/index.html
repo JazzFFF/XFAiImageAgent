@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XFAiImageAgent · Mocks 总览</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .hero h1 {
+      font-family: var(--font-ui);
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .grid a {
+      display: block;
+      padding: 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .grid a:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .grid strong {
+      display: block;
+      font-family: var(--font-ui);
+      margin-bottom: 6px;
+    }
+    .grid span {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .meta {
+      margin-top: 40px;
+      padding: 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <p class="breadcrumb">XFAiImageAgent · 视觉设计 · V-Scope V2 · 引擎 E（T1→StyleSeed≥80）</p>
+    <h1>产品 mocks 总览</h1>
+    <p>私有化 AI 高清出图工作台。下列为可交干系人的高保真静态稿（假数据）；非线框。V-Depth=C：设置页含控件态矩阵。</p>
+    <div class="grid">
+      <a href="01-studio.html"><strong>01 创作主台</strong><span>对话 · 预览 · 蒙版 · 生成 CTA</span></a>
+      <a href="02-queue.html"><strong>02 任务队列</strong><span>单执行 · 进度 · 取消 · 空/错态</span></a>
+      <a href="03-versions.html"><strong>03 历史版本</strong><span>列表能力 · 设为主图 · 表/卡</span></a>
+      <a href="04-export.html"><strong>04 导出</strong><span>4K / 印刷 300dpi · 尺寸模板</span></a>
+      <a href="05-settings.html"><strong>05 设置 · Comfy</strong><span>三步连接 · 测通 · 控件态</span></a>
+      <a href="06-onboarding.html"><strong>06 首次引导</strong><span>装 Comfy → 测通 → 工作流</span></a>
+      <a href="07-project-library.html"><strong>07 项目库</strong><span>主列表 B-List 全能力示范</span></a>
+      <a href="08-overlays.html"><strong>08 浮层合集</strong><span>Modal · 下拉展开 · Toast</span></a>
+    </div>
+    <div class="meta">
+      <strong style="color:var(--text)">未画清单（诚实）：</strong>
+      W2 文字层编辑器、多用户、完整印前 CMYK 向导、自动更新 UI。
+      <br />演示：用浏览器直接打开本 index.html。窄宽度下侧栏收起，结构锚点保持（adaptive-fill）。
+    </div>
+  </div>
+</body>
+</html>

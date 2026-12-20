@@ -1,0 +1,15 @@
+﻿import { chromium } from "playwright";
+import fs from "fs";
+const out = "<PROJECT_ROOT>/all_docs/qa/evidence/m1/SCR-05-settings.png";
+fs.mkdirSync("<PROJECT_ROOT>/all_docs/qa/evidence/m1", { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await page.route("**/*", (route) => route.request().resourceType() === "font" ? route.abort() : route.continue());
+await page.addInitScript(() => localStorage.setItem("xfai_onboarding_done", "done"));
+await page.goto("http://127.0.0.1:3101/settings", { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(1500);
+const cdp = await page.context().newCDPSession(page);
+const { data } = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+fs.writeFileSync(out, Buffer.from(data, "base64"));
+console.log("ok", out);
+await browser.close();

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>首次引导 · 三步 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .steps span {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+    .steps span.on { background: var(--accent); }
+    .step-panels { display: grid; gap: 12px; }
+    .step-panels .panel { opacity: 0.45; }
+    .step-panels .panel.active { opacity: 1; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="01-studio.html">跳过</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="06-onboarding.html" aria-current="page">引导</a>
+      <a href="05-settings.html">设置</a>
+      <a href="01-studio.html">创作</a>
+    </nav>
+    <div class="page" style="max-width:640px;margin:24px auto">
+      <p style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);font-family:var(--font-ui)">Setup · 3 steps</p>
+      <h1 class="page-title">首次接入本机引擎</h1>
+      <p class="page-desc">三步同页展示（当前高亮第 2 步测通）· 可跳过但生成将禁用直至测通</p>
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="step-panels">
+        <div class="panel">
+          <strong style="font-family:var(--font-ui)">1 · 启动 ComfyUI</strong>
+          <p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">自备安装并启动。本应用不强制打包引擎。</p>
+          <span class="pill pill-ok">已完成（示例）</span>
+        </div>
+        <div class="panel active">
+          <strong style="font-family:var(--font-ui)">2 · 填写并测通 URL</strong>
+          <div class="field" style="margin-top:12px">
+            <label>Base URL</label>
+            <input value="http://127.0.0.1:8188" />
+          </div>
+          <button type="button" class="btn btn-primary">测通</button>
+          <button type="button" class="btn btn-secondary">上一步</button>
+        </div>
+        <div class="panel">
+          <strong style="font-family:var(--font-ui)">3 · 选择钉扎工作流包</strong>
+          <p style="margin:8px 0 12px;font-size:13px;color:var(--text-muted)">测通成功后可选 studio-flux-v2 等。</p>
+          <button type="button" class="btn btn-primary" disabled>进入创作（待测通）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>空 / 错 / 载 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-height: 220px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .block h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+    }
+    .block p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      max-width: 28ch;
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--text-faint);
+      font-family: var(--font-ui);
+      font-size: 12px;
+    }
+    .load-demo {
+      position: relative;
+      overflow: hidden;
+    }
+    .load-demo .veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(238, 240, 243, 0.72);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="index.html">总览</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="01-studio.html">创作</a>
+      <a href="09-states.html" aria-current="page">状态标本</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">空态 · 错态 · 加载</h1>
+      <p class="page-desc">质量门禁 Q5 · 方案2 浅色语义</p>
+      <div class="grid">
+        <div class="block">
+          <div class="icon">空</div>
+          <h3>队列空闲</h3>
+          <p>当前没有执行或排队任务。去创作台发送生成。</p>
+          <a class="btn btn-primary" href="01-studio.html">去创作</a>
+        </div>
+        <div class="block">
+          <div class="icon">空</div>
+          <h3>尚无主图</h3>
+          <p>还没有成功版本。先一句话出图，再对话改图。</p>
+          <button type="button" class="btn btn-primary">开始首句生成</button>
+        </div>
+        <div class="block">
+          <div class="icon" style="border-color:#f3b0ab;color:var(--danger)">错</div>
+          <h3>无法连接 Comfy</h3>
+          <p>COMFY_DOWN · 请确认本机 8188 已启动，或到设置测通。</p>
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-secondary" href="05-settings.html">打开设置</a>
+            <button type="button" class="btn btn-ghost">重试</button>
+          </div>
+        </div>
+        <div class="block load-demo">
+          <div class="icon">图</div>
+          <h3 style="opacity:0.35">预览区域</h3>
+          <p style="opacity:0.35">底层内容</p>
+          <div class="veil">生成中 62% · 可取消</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

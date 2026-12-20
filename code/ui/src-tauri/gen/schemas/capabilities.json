@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capability for XF Image Agent (M4 tray/close)","local":true,"windows":["main"],"permissions":["core:default","opener:default","core:event:default","core:window:allow-hide","core:window:allow-show","core:window:allow-set-focus","core:window:allow-destroy","core:window:allow-close","core:tray:default"]}}

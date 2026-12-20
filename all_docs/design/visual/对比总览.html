@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>视觉方案对比 · XFAiImageAgent</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
+    body {
+      margin: 0;
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      background: #0e0f10;
+      color: #e8eaed;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .lead { color: #9aa0a8; max-width: 60ch; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #32363c;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card.a {
+      background: linear-gradient(160deg, #1c1e21, #141516);
+      border-color: #c4a57455;
+    }
+    .card.b {
+      background: linear-gradient(160deg, #f7f8fa, #eef0f3);
+      color: #12151a;
+      border-color: #0d5c6355;
+    }
+    .card .tag {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0; font-size: 13px; opacity: 0.85; }
+    .card .cta {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .card.a .cta { color: #c4a574; }
+    .card.b .cta { color: #0d5c63; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #2a2e34;
+    }
+    th { color: #9aa0a8; font-weight: 500; }
+    .note {
+      margin-top: 28px;
+      padding: 14px 16px;
+      border: 1px dashed #454b54;
+      border-radius: 10px;
+      color: #9aa0a8;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>视觉方案对比</h1>
+    <p class="lead">同一产品能力（V-Scope V2），两套完全不同的操作与视觉语言。请两边都点开主台与设置，再决定采用哪套（或点名混搭）。</p>
+    <div class="cards">
+      <a class="card a" href="方案1/mocks/index.html">
+        <div class="tag">方案 1 · 已冻结归档</div>
+        <h2>暗夜工作室</h2>
+        <p>深色炭黑 · 铜金 CTA · 左侧会话 + 右侧画布 · 侧栏导航 + 检查器。偏「沉浸创作舱」。</p>
+        <span class="cta">打开方案1 →</span>
+      </a>
+      <a class="card b" href="方案2/mocks/index.html">
+        <div class="tag">方案 2 · 已补全 COMPLETE</div>
+        <h2>日光制版台</h2>
+        <p>浅色冷灰 · 墨青强调 · 中心画布 + 底栏对话 · 顶栏模式 Tab。偏「印前/制版工作台」。含演示动线与全状态变体。</p>
+        <span class="cta">打开方案2 →</span>
+      </a>
+    </div>
+    <table>
+      <thead>
+        <tr><th>维度</th><th>方案1</th><th>方案2</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>明暗</td><td>暗色默认</td><td>浅色默认</td></tr>
+        <tr><td>主色</td><td>铜金 #c4a574</td><td>墨青 #0d5c63</td></tr>
+        <tr><td>字体</td><td>Sora + Noto</td><td>IBM Plex Sans + Noto</td></tr>
+        <tr><td>主台布局</td><td>对话 | 画布 | 检查器</td><td>画布为主，对话沉底</td></tr>
+        <tr><td>导航</td><td>菜单 + 左侧栏</td><td>顶栏搜索 + 模式 Tab</td></tr>
+        <tr><td>版本浏览</td><td>卡片网格</td><td>横向时间线</td></tr>
+        <tr><td>导出</td><td>双大卡选择</td><td>三步确认条</td></tr>
+        <tr><td>气质隐喻</td><td>夜间工作室</td><td>日光印前台</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      决策口令示例：<code>采用方案2</code> / <code>采用方案1</code> / <code>主台用方案2，设置用方案1</code>。
+      选定后再走 <code>批准视觉设计</code>。旧路径 <code>visual/mocks/</code> 仍为方案1副本，正式以 <code>方案1/</code>、<code>方案2/</code> 为准。
+    </div>
+  </div>
+</body>
+</html>

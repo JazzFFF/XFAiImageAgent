@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创作台 · 重设计可点稿 · 方案2 tokens</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    /* ── 创作页重设计层（对齐方案2 tokens，加深 IA） ── */
+    :root {
+      --chat-w: 300px;
+      --rail-w: 320px;
+      --bg-canvas-soft: #e4e7ec;
+      --card-pad: 14px;
+    }
+
+    .workspace.studio-v2 {
+      grid-template-columns: var(--chat-w) 1fr var(--rail-w);
+      height: calc(100vh - var(--topbar-h) - var(--modetabs-h));
+    }
+
+    /* 左：对话轨 */
+    .chat-rail {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .chat-rail .rail-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-rail .rail-head h2 {
+      margin: 0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .mode-chips {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px 0;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--font-ui);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-muted);
+      border-color: rgba(13, 92, 99, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .chat-rail .stream {
+      flex: 1;
+      overflow: auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-rail .compose {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-rail textarea {
+      min-height: 88px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      resize: vertical;
+      background: var(--bg-input);
+    }
+    .compose-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 中：画布 */
+    .canvas-col-v2 {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      background: var(--bg-canvas-soft);
+    }
+    .canvas-stage-v2 {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-height: 0;
+      /* 弱化网格：仅极淡 */
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--bg-canvas-soft);
+    }
+    .tool-float {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(213, 217, 224, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+    .tool-float .btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .tool-float .btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .empty-hero {
+      text-align: center;
+      max-width: 320px;
+      padding: 24px;
+    }
+    .empty-hero .frame-dash {
+      width: 180px;
+      aspect-ratio: 3/4;
+      margin: 0 auto 16px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--text-faint);
+      font-size: 12px;
+      font-family: var(--font-ui);
+    }
+    .empty-hero h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .empty-hero p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .art-frame {
+      width: min(42vw, 380px);
+      aspect-ratio: 3/4;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow), 0 16px 40px rgba(16, 24, 40, 0.12);
+      border: 1px solid var(--border-strong);
+      background:
+        linear-gradient(160deg, #7a93a8 0%, #3a4654 48%, #1c232b 100%);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 14px;
+      font-size: 11px;
+      font-family: var(--font-ui);
+      position: relative;
+    }
+    .art-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 200, 120, 0.25), transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(80, 140, 200, 0.2), transparent 45%);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .progress-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+    }
+    .progress-strip.on { display: flex; }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-hover);
+      overflow: hidden;
+    }
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      width: 62%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    /* 右：规格卡 */
+    .spec-rail {
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border);
+      overflow: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: var(--card-pad);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      max-height: 140px;
+      overflow: auto;
+    }
+    .session-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      width: 100%;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .session-item:hover { background: var(--bg-hover); }
+    .session-item[aria-current="true"] {
+      background: var(--accent-muted);
+      border-color: rgba(13, 92, 99, 0.25);
+    }
+    .session-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #9aafbf, #4a5560);
+      flex-shrink: 0;
+    }
+    .session-item .meta { color: var(--text-faint); font-size: 11px; }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .seg button {
+      border: none;
+      background: #fff;
+      padding: 8px;
+      font-size: 12px;
+      font-family: var(--font-ui);
+      color: var(--text-muted);
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+    }
+    .seg button:last-child { border-right: none; }
+    .seg button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .dim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--bg-input);
+    }
+    .slider-row {
+      margin-bottom: 10px;
+    }
+    .slider-row .top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+    .slider-row .val {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+    }
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .acc {
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+    .acc .chev { color: var(--text-faint); font-size: 12px; }
+    .acc-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .acc-body.open { display: block; }
+
+    .mock-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 16px;
+      background: var(--accent-muted);
+      border-bottom: 1px solid rgba(13, 92, 99, 0.25);
+      font-size: 12px;
+      color: var(--accent);
+      font-family: var(--font-ui);
+    }
+    .mock-banner strong { font-weight: 700; }
+    .view-toggle .btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    body.view-empty .only-live { display: none !important; }
+    body.view-live .only-empty { display: none !important; }
+    body.view-loading .progress-strip { display: flex; }
+    body.view-loading .only-empty { display: none !important; }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body class="view-empty">
+  <div class="mock-banner">
+    <strong>可点稿 · 创作页重设计</strong>
+    <span>对齐方案2 tokens · V1 仅创作 · 未接真实 API</span>
+    <span class="view-toggle" style="margin-left:auto;display:flex;gap:6px">
+      <button type="button" class="btn btn-secondary" data-view="empty" aria-pressed="true">空态</button>
+      <button type="button" class="btn btn-secondary" data-view="live" aria-pressed="false">有图</button>
+      <button type="button" class="btn btn-secondary" data-view="loading" aria-pressed="false">生成中</button>
+    </span>
+    <a class="btn btn-ghost" href="01-studio.html">旧 01</a>
+    <a class="btn btn-ghost" href="index.html">总览</a>
+  </div>
+
+  <div class="app" style="min-height:0;height:calc(100vh - 41px)">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <input class="search" placeholder="搜索项目 / 版本 / 任务…" />
+      <div class="right">
+        <span class="pill pill-ok">本机已连接</span>
+        <a class="btn btn-ghost" href="05-settings.html">连接</a>
+        <a class="btn btn-primary only-live" href="04-export.html">导出</a>
+        <button type="button" class="btn btn-primary only-empty" disabled title="无主图时禁用">导出</button>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01e-studio-redesign.html" aria-current="page">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+
+    <div class="workspace studio-v2">
+      <!-- 左：对话 -->
+      <aside class="chat-rail" aria-label="对话">
+        <div class="rail-head">
+          <h2>对话</h2>
+          <button type="button" class="btn btn-ghost" id="btn-clear" style="padding:4px 8px;font-size:12px">清空</button>
+        </div>
+        <div class="mode-chips" role="group" aria-label="输入模式">
+          <button type="button" class="chip" data-mode="wizard" aria-pressed="true">向导</button>
+          <button type="button" class="chip" data-mode="free" aria-pressed="false">自由</button>
+        </div>
+        <div class="stream" id="stream">
+          <div class="bubble only-empty">欢迎。描述画面后点生成；也可先在右侧调规格。</div>
+          <div class="bubble me only-live">赛博朋克雨夜街道，霓虹招牌，电影感</div>
+          <div class="bubble only-live">已落盘 · 种子 482910 · txt2img_v1</div>
+          <div class="bubble me only-live">整体更暗，加强地面反光</div>
+          <div class="bubble only-live">已入队全局重绘 · 可在「队列」查看</div>
+          <div class="bubble only-live" id="loading-bubble" style="display:none">生成中…</div>
+        </div>
+        <div class="compose">
+          <textarea id="prompt" placeholder="例如：赛博朋克雨夜街道，霓虹招牌，电影感…"></textarea>
+          <div class="compose-actions">
+            <label style="font-size:12px;color:var(--text-muted)"><input type="checkbox" id="expand" checked /> 扩写</label>
+            <div style="flex:1"></div>
+            <button type="button" class="btn btn-secondary" id="btn-demo-gen">演示生成</button>
+            <button type="button" class="btn btn-primary" id="btn-gen">生成</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中：画布 -->
+      <div class="canvas-col-v2">
+        <div class="canvas-stage-v2">
+          <div class="tool-float" role="toolbar" aria-label="画布工具">
+            <button type="button" class="btn btn-ghost" data-tool="mask" aria-pressed="false">蒙版</button>
+            <button type="button" class="btn btn-ghost" data-tool="ratio" aria-pressed="true">等比</button>
+            <button type="button" class="btn btn-ghost" data-tool="fit" aria-pressed="false">适应</button>
+          </div>
+
+          <div class="empty-hero only-empty">
+            <div class="frame-dash">尚无主图</div>
+            <h3>从左侧描述开始第一张</h3>
+            <p>导出与局部重绘将在有成功版本后解锁</p>
+            <button type="button" class="btn btn-secondary" id="btn-focus-prompt">去写提示词</button>
+          </div>
+
+          <div class="art-frame only-live" aria-label="主图预览">
+            v3 · 768×1024 · 预览
+          </div>
+        </div>
+        <div class="progress-strip" id="progress">
+          <span>生成中 62%</span>
+          <div class="progress-bar"><span></span></div>
+          <button type="button" class="btn btn-ghost" id="btn-cancel" style="padding:4px 10px">取消</button>
+        </div>
+      </div>
+
+      <!-- 右：规格 -->
+      <aside class="spec-rail" aria-label="规格">
+        <div class="card">
+          <h3>最近</h3>
+          <button type="button" class="btn btn-secondary" style="width:100%" id="btn-new-session">新建会话</button>
+          <p class="hint only-empty">本会话尚无成功记录</p>
+          <div class="session-list" id="sessions">
+            <button type="button" class="session-item only-live" aria-current="true">
+              <span class="session-dot"></span>
+              <span><strong>今天 15:56</strong><br /><span class="meta">赛博雨夜 · 当前</span></span>
+            </button>
+            <button type="button" class="session-item">
+              <span class="session-dot" style="background:linear-gradient(135deg,#c4b59a,#6b5a48)"></span>
+              <span><strong>今天 14:12</strong><br /><span class="meta">静物苹果</span></span>
+            </button>
+            <button type="button" class="session-item">
+              <span class="session-dot" style="background:linear-gradient(135deg,#a8b89a,#3d4f3a)"></span>
+              <span><strong>昨天 21:03</strong><br /><span class="meta">海报底图</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>规格</h3>
+          <div class="field" style="margin-bottom:10px">
+            <label>场景 / 引擎</label>
+            <select id="scene">
+              <option>概念原画 · SD1.5</option>
+              <option>写实 · SD1.5</option>
+              <option>海报底图 · SD1.5</option>
+              <option>Z-Image Turbo</option>
+            </select>
+          </div>
+          <div class="seg" role="group" aria-label="画质预设">
+            <button type="button" aria-pressed="true" data-preset="fast">更快</button>
+            <button type="button" aria-pressed="false" data-preset="stable">更稳</button>
+            <button type="button" aria-pressed="false" data-preset="quality">更优</button>
+          </div>
+          <div class="dim-row">
+            <div class="field"><label>宽</label><input id="w" type="number" value="512" /></div>
+            <div class="field"><label>高</label><input id="h" type="number" value="512" /></div>
+          </div>
+          <div class="slider-row">
+            <div class="top"><span>步数 steps</span><span class="val" id="steps-val">20</span></div>
+            <input type="range" id="steps" min="1" max="50" value="20" />
+          </div>
+          <div class="slider-row">
+            <div class="top"><span>CFG</span><span class="val" id="cfg-val">7</span></div>
+            <input type="range" id="cfg" min="1" max="20" step="0.5" value="7" />
+          </div>
+          <div class="field">
+            <label>采样器</label>
+            <select id="sampler"><option>euler</option><option>euler_a</option><option>dpmpp_2m</option></select>
+          </div>
+        </div>
+
+        <div class="card">
+          <button type="button" class="acc" data-acc="tune" aria-expanded="false">
+            画质调参 <span class="chev">▸</span>
+          </button>
+          <div class="acc-body" id="acc-tune">
+            <div class="field" style="margin-bottom:8px">
+              <label>Scheduler</label>
+              <select><option>normal</option><option>karras</option></select>
+            </div>
+            <div class="field">
+              <label>Seed（空=随机）</label>
+              <input placeholder="随机" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button type="button" class="acc" data-acc="lora" aria-expanded="false">
+            LoRA <span class="chev">▸</span>
+          </button>
+          <div class="acc-body" id="acc-lora">
+            <p class="hint" style="margin-top:0">未检测到 LoRA · 可到设置 · 模型中心导入</p>
+            <label style="font-size:12px;display:flex;gap:8px;align-items:center">
+              <input type="checkbox" disabled /> style_example.safetensors
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <button type="button" class="acc" data-acc="control" aria-expanded="true">
+            结构控制 <span class="chev">▾</span>
+          </button>
+          <div class="acc-body open" id="acc-control">
+            <label style="font-size:13px;display:flex;gap:8px;align-items:center;margin-bottom:8px">
+              <input type="checkbox" id="ctrl-on" /> 启用（同时仅一种）
+            </label>
+            <div class="field" style="margin-bottom:8px">
+              <label>类型</label>
+              <select id="ctrl-type">
+                <option value="openpose">姿势 · OpenPose</option>
+                <option value="canny">线稿 · Canny</option>
+                <option value="scribble">草图 · Scribble</option>
+                <option value="depth">深度 · Depth</option>
+                <option value="ipadapter">参考像 · IP-Adapter</option>
+              </select>
+            </div>
+            <div class="slider-row">
+              <div class="top"><span>强度</span><span class="val" id="str-val">1.00</span></div>
+              <input type="range" id="strength" min="0" max="2" step="0.05" value="1" />
+            </div>
+            <p class="hint">缺模时生成将拒绝，不静默降级</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const presets = {
+      fast: { steps: 20, cfg: 7, w: 512, h: 512 },
+      stable: { steps: 28, cfg: 7, w: 768, h: 512 },
+      quality: { steps: 36, cfg: 8, w: 768, h: 1024 },
+    };
+
+    function setView(view) {
+      body.classList.remove("view-empty", "view-live", "view-loading");
+      body.classList.add("view-" + view);
+      document.querySelectorAll("[data-view]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.getAttribute("data-view") === view ? "true" : "false");
+      });
+      const lb = document.getElementById("loading-bubble");
+      if (lb) lb.style.display = view === "loading" ? "block" : "none";
+    }
+
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.getAttribute("data-view")));
+    });
+
+    document.querySelectorAll(".chip[data-mode]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-mode]").forEach((c) => c.setAttribute("aria-pressed", "false"));
+        chip.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    document.querySelectorAll(".tool-float [data-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tool = btn.getAttribute("data-tool");
+        if (tool === "mask") {
+          const on = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          return;
+        }
+        document.querySelectorAll(".tool-float [data-tool]").forEach((b) => {
+          if (b.getAttribute("data-tool") !== "mask") b.setAttribute("aria-pressed", "false");
+        });
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    document.querySelectorAll(".seg [data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg [data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = presets[btn.getAttribute("data-preset")];
+        document.getElementById("steps").value = p.steps;
+        document.getElementById("steps-val").textContent = p.steps;
+        document.getElementById("cfg").value = p.cfg;
+        document.getElementById("cfg-val").textContent = p.cfg;
+        document.getElementById("w").value = p.w;
+        document.getElementById("h").value = p.h;
+      });
+    });
+
+    function bindRange(id, valId, fmt) {
+      const el = document.getElementById(id);
+      const out = document.getElementById(valId);
+      el.addEventListener("input", () => {
+        out.textContent = fmt ? fmt(el.value) : el.value;
+      });
+    }
+    bindRange("steps", "steps-val");
+    bindRange("cfg", "cfg-val");
+    bindRange("strength", "str-val", (v) => Number(v).toFixed(2));
+
+    document.querySelectorAll(".acc").forEach((acc) => {
+      acc.addEventListener("click", () => {
+        const id = "acc-" + acc.getAttribute("data-acc");
+        const bodyEl = document.getElementById(id);
+        const open = !bodyEl.classList.contains("open");
+        bodyEl.classList.toggle("open", open);
+        acc.setAttribute("aria-expanded", open ? "true" : "false");
+        acc.querySelector(".chev").textContent = open ? "▾" : "▸";
+      });
+    });
+
+    document.getElementById("sessions").addEventListener("click", (e) => {
+      const item = e.target.closest(".session-item");
+      if (!item) return;
+      document.querySelectorAll(".session-item").forEach((s) => s.removeAttribute("aria-current"));
+      item.setAttribute("aria-current", "true");
+      setView("live");
+    });
+
+    document.getElementById("btn-focus-prompt").addEventListener("click", () => {
+      document.getElementById("prompt").focus();
+    });
+
+    document.getElementById("btn-new-session").addEventListener("click", () => {
+      setView("empty");
+      document.getElementById("prompt").value = "";
+      document.querySelectorAll(".session-item").forEach((s) => s.removeAttribute("aria-current"));
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      document.getElementById("prompt").value = "";
+    });
+
+    function demoGenerate() {
+      const text = document.getElementById("prompt").value.trim() || "赛博朋克雨夜街道，霓虹招牌，电影感";
+      setView("loading");
+      const stream = document.getElementById("stream");
+      const me = document.createElement("div");
+      me.className = "bubble me";
+      me.textContent = text;
+      stream.appendChild(me);
+      stream.scrollTop = stream.scrollHeight;
+      setTimeout(() => {
+        setView("live");
+        const ok = document.createElement("div");
+        ok.className = "bubble";
+        ok.textContent = "已落盘 · 演示完成（mock）";
+        stream.appendChild(ok);
+        stream.scrollTop = stream.scrollHeight;
+      }, 1200);
+    }
+
+    document.getElementById("btn-gen").addEventListener("click", demoGenerate);
+    document.getElementById("btn-demo-gen").addEventListener("click", demoGenerate);
+    document.getElementById("btn-cancel").addEventListener("click", () => setView("live"));
+
+    document.getElementById("ctrl-type").addEventListener("change", (e) => {
+      if (e.target.value === "ipadapter") {
+        document.getElementById("strength").value = 0.8;
+        document.getElementById("str-val").textContent = "0.80";
+      }
+    });
+  </script>
+</body>
+</html>

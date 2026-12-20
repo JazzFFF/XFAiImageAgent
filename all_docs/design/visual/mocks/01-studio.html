@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创作主台 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .studio {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: var(--space-4);
+      height: calc(100vh - var(--menubar-h) - 90px);
+      min-height: 480px;
+    }
+    .chat-pane, .canvas-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+    .pane-title {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .msgs {
+      flex: 1;
+      overflow: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 92%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent-muted);
+      color: var(--text);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+    .compose {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compose textarea {
+      min-height: 72px;
+      resize: vertical;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+    .compose-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .canvas-body {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, #1a1c1f 0%, #121314 100%);
+      position: relative;
+    }
+    .preview {
+      width: min(72%, 520px);
+      aspect-ratio: 3/4;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(ellipse at 30% 20%, #3a4550, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, #2a3540, #151618);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: end start;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .mask-tools {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: flex;
+      gap: 6px;
+    }
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <nav>
+        <button type="button">文件</button>
+        <button type="button">编辑</button>
+        <button type="button" aria-current="true">视图</button>
+        <button type="button">任务</button>
+        <button type="button">帮助</button>
+      </nav>
+      <div class="spacer"></div>
+      <span class="badge badge-ok">Comfy 已连接</span>
+      <button type="button" class="btn btn-ghost">主题：跟随系统</button>
+    </header>
+    <div class="shell with-inspector">
+      <aside class="sidebar">
+        <div class="section-label">工作区</div>
+        <a class="nav-item" href="07-project-library.html">项目库</a>
+        <a class="nav-item" href="01-studio.html" aria-current="page">创作主台</a>
+        <a class="nav-item" href="02-queue.html">任务队列</a>
+        <a class="nav-item" href="03-versions.html">历史版本</a>
+        <a class="nav-item" href="04-export.html">导出</a>
+        <div class="section-label">系统</div>
+        <a class="nav-item" href="05-settings.html">设置</a>
+        <a class="nav-item" href="06-onboarding.html">首次引导</a>
+        <div style="flex:1"></div>
+        <div class="section-label">当前项目</div>
+        <div style="padding:0 16px 16px;font-size:13px;color:var(--text-muted)">霓虹雨巷 · KV 概念</div>
+      </aside>
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb"><a href="07-project-library.html">项目库</a> / 霓虹雨巷</div>
+            <h1>创作主台</h1>
+            <p class="sub">一句话出图 · 对话改图 · 主资产实时预览</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-secondary" href="03-versions.html">版本</a>
+            <a class="btn btn-primary" href="04-export.html">导出 4K / 印刷</a>
+          </div>
+        </div>
+        <div class="content">
+          <div class="studio">
+            <section class="chat-pane">
+              <div class="pane-title">会话</div>
+              <div class="msgs">
+                <div class="msg user">赛博朋克雨夜街道，霓虹招牌，电影感，高清</div>
+                <div class="msg bot">已生成 v3 · 种子 482910 · 工作流 txt2img-flux-v2</div>
+                <div class="msg user">整体更暗一点，加强地面反光</div>
+                <div class="msg bot">已排队全局重绘（img2img）…</div>
+              </div>
+              <div class="compose">
+                <textarea placeholder="描述画面，或输入改图指令…"></textarea>
+                <div class="compose-row">
+                  <label class="switch"><input type="checkbox" checked /> 提示扩写</label>
+                  <label class="switch"><input type="checkbox" /> 蒙版模式</label>
+                  <div style="flex:1"></div>
+                  <button type="button" class="btn btn-secondary">清空</button>
+                  <button type="button" class="btn btn-primary">生成</button>
+                </div>
+              </div>
+            </section>
+            <section class="canvas-pane">
+              <div class="pane-title">主预览 · v3 当前</div>
+              <div class="canvas-body">
+                <div class="mask-tools">
+                  <button type="button" class="btn btn-secondary">画笔</button>
+                  <button type="button" class="btn btn-secondary">橡皮</button>
+                  <button type="button" class="btn btn-ghost">清除蒙版</button>
+                </div>
+                <div class="preview">预览假数据 · 1024×1365</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+      <aside class="inspector">
+        <h3>检查器</h3>
+        <div class="field" style="margin-bottom:12px">
+          <label>场景预设</label>
+          <select>
+            <option>写实摄影</option>
+            <option selected>概念原画</option>
+            <option>海报底图</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>种子</label>
+          <input value="482910" readonly />
+        </div>
+        <p style="font-size:12px;color:var(--text-faint)">工作流 hash<br/>a1f3…c92e（钉扎）</p>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

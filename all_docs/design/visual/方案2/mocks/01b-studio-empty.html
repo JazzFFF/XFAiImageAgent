@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创作台 · 空画布 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .empty-canvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 24px;
+    }
+    .empty-canvas .box {
+      width: min(42vw, 280px);
+      aspect-ratio: 3/4;
+      border: 2px dashed var(--border-strong);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <span class="pill pill-ok">本机已连接</span>
+        <a class="btn btn-ghost" href="01-studio.html">有图态</a>
+        <a class="btn btn-ghost" href="01c-studio-loading.html">加载态</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html" aria-current="page">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="workspace">
+      <div class="canvas-col">
+        <div class="canvas-stage">
+          <div class="empty-canvas">
+            <div class="box">尚无主图</div>
+            <strong style="color:var(--text);font-family:var(--font-ui)">从下方描述开始第一张</strong>
+            <span style="font-size:13px">导出与局部重绘将在有成功版本后解锁</span>
+          </div>
+        </div>
+        <div class="chat-dock">
+          <div class="chat-stream">
+            <div class="bubble">欢迎。输入画面描述后点生成。扩写可在右侧或底栏开关。</div>
+          </div>
+          <div class="compose-box">
+            <textarea placeholder="例如：赛博朋克雨夜街道，霓虹招牌，电影感…"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label style="font-size:12px;color:var(--text-muted)"><input type="checkbox" checked /> 扩写</label>
+              <div style="flex:1"></div>
+              <button type="button" class="btn btn-primary">生成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="rail">
+        <h3>规格</h3>
+        <div class="field"><label>场景</label><select><option>概念原画</option></select></div>
+        <p style="font-size:12px;color:var(--text-faint)">导出按钮在无主图时应禁用（见有图态顶栏对比）。</p>
+        <a class="btn btn-secondary" style="width:100%;opacity:0.45;pointer-events:none">导出（禁用）</a>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

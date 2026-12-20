@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>方案2 · 补全完成 · 总览</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-family: var(--font-ui); font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
+    .lead { color: var(--text-muted); max-width: 60ch; }
+    .banner {
+      margin: 20px 0;
+      padding: 12px 16px;
+      background: var(--accent-muted);
+      border: 1px solid rgba(13,92,99,0.35);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    h2 { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin: 28px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .grid a {
+      display: block; padding: 14px; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); box-shadow: var(--shadow); font-size: 13px;
+    }
+    .grid a:hover { border-color: var(--accent); }
+    .grid strong { display: block; font-family: var(--font-ui); margin-bottom: 4px; }
+    .grid span { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p style="font-size:12px;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;font-family:var(--font-ui)">方案 2 · COMPLETE</p>
+    <h1>日光制版台 · 视觉补全完成</h1>
+    <p class="lead">V-Scope 必画项与状态变体已齐。请走演示动线审阅，然后「采用方案2」并「批准视觉设计」。</p>
+    <div class="banner">状态：补全完成 · 见 ../补全完成声明.md · 推荐先开 15 演示动线</div>
+
+    <p style="margin:0 0 8px"><a class="btn btn-primary" href="15-demo-walkthrough.html">打开客户演示动线</a>
+    <a class="btn btn-secondary" href="../../对比总览.html">回两方案对比</a></p>
+
+    <h2>创作</h2>
+    <div class="grid">
+      <a href="01e-studio-redesign.html" style="border-color:var(--accent)"><strong>01e 重设计可点</strong><span>空态/有图/生成中 · 2026-08-31</span></a>
+      <a href="01-studio.html"><strong>01 有图</strong><span>主台默认（旧）</span></a>
+      <a href="01b-studio-empty.html"><strong>01b 空画布</strong><span>首句引导</span></a>
+      <a href="01c-studio-loading.html"><strong>01c 生成中</strong><span>进度遮罩</span></a>
+      <a href="01d-studio-mask.html"><strong>01d 蒙版</strong><span>局部重绘</span></a>
+    </div>
+    <h2>队列 / 版本 / 交付</h2>
+    <div class="grid">
+      <a href="02-queue.html"><strong>02 队列</strong><span>执行中</span></a>
+      <a href="02b-queue-empty.html"><strong>02b 空闲</strong><span>空态</span></a>
+      <a href="03-versions.html"><strong>03 版本</strong><span>轨+表</span></a>
+      <a href="04-export.html"><strong>04 4K</strong><span>屏显导出</span></a>
+      <a href="04b-export-print.html"><strong>04b 印刷</strong><span>说明预览</span></a>
+    </div>
+    <h2>项目 / 设置 / 引导</h2>
+    <div class="grid">
+      <a href="07-project-library.html"><strong>07 项目表</strong><span>B-List</span></a>
+      <a href="07b-project-cards.html"><strong>07b 项目卡</strong><span>卡片态</span></a>
+      <a href="07c-project-empty.html"><strong>07c 空库</strong><span>引导新建</span></a>
+      <a href="07d-project-detail.html" style="border-color:var(--accent)"><strong>07d 项目详情</strong><span>库管理 CRUD · 2026-08-31</span></a>
+      <a href="11-new-project.html"><strong>11 新建</strong><span>整页表单</span></a>
+      <a href="05-settings.html"><strong>05 设置</strong><span>三步连接</span></a>
+      <a href="06-onboarding.html"><strong>06 引导</strong><span>三步同页</span></a>
+    </div>
+    <h2>系统 / 标本</h2>
+    <div class="grid">
+      <a href="08-overlays.html"><strong>08 浮层</strong><span>Modal/菜单/Toast</span></a>
+      <a href="09-states.html"><strong>09 状态</strong><span>空错载</span></a>
+      <a href="10-adaptive.html"><strong>10 自适应</strong><span>宽窄</span></a>
+      <a href="12-health.html"><strong>12 健康</strong><span>PRIV</span></a>
+      <a href="13-about.html"><strong>13 关于</strong><span>I12 占位</span></a>
+      <a href="14-components.html"><strong>14 组件</strong><span>标本</span></a>
+      <a href="15-demo-walkthrough.html"><strong>15 动线</strong><span>讲解顺序</span></a>
+    </div>
+
+    <p style="margin-top:24px;font-size:13px;color:var(--text-muted)">
+      文档：
+      <a href="../补全完成声明.md">完成声明</a> ·
+      <a href="../V-Scope对齐表.md">对齐表</a> ·
+      <a href="../视觉设计说明书-方案2.md">说明书</a> ·
+      <a href="../STYLESEED.md">STYLESEED</a>
+    </p>
+  </div>
+</body>
+</html>

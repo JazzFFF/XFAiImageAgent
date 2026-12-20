@@ -1,0 +1,56 @@
+M7 portable CASE
+stage=<PROJECT_ROOT>\data\tmp\portable with spaces\XFAi-portable
+space_in_path=True
+health_bat_exit=0
+files=['README-私有化.txt', '健康检查.bat', '启动.bat']
+health_output_tail:
+ "status": "fail",
+      "detail": "�޷����� ComfyUI�����ӱ��ܾ���δ������ �� http://127.0.0.1:8000",
+      "base_url": "http://127.0.0.1:8000",
+      "gpu": {
+        "id": "gpu",
+        "label": "GPU",
+        "ok": false,
+        "status": "fail",
+        "detail": "���ɼ���Comfy δͨ��"
+      }
+    },
+    {
+      "id": "disk",
+      "label": "�����д",
+      "ok": true,
+      "status": "ok",
+      "detail": "��д �� ·�� <PROJECT_ROOT>\\data �� ʣ�� 80.1 GB",
+      "path": "<PROJECT_ROOT>\\data",
+      "free_gb": 80.1
+    },
+    {
+      "id": "gpu",
+      "label": "GPU",
+      "ok": false,
+      "status": "fail",
+      "detail": "���ɼ���Comfy δͨ��"
+    },
+    {
+      "id": "workflows",
+      "label": "����������",
+      "ok": true,
+      "status": "ok",
+      "detail": "��ȫ"
+    },
+    {
+      "id": "cloud_sdk",
+      "label": "������ͼ SDK",
+      "ok": true,
+      "status": "ok",
+      "detail": "δ����"
+    }
+  ],
+  "data_root": "<PROJECT_ROOT>\\data",
+  "service": "orchestrator",
+  "version": "0.6.0",
+  "comfy_configured": true,
+  "comfy_last_test_ok": true,
+  "jobs_running": 0
+}
+[OK] health check finished

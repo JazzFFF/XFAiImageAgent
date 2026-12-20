@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "note": "推荐清单不含权重文件；用户自备或经下载/离线包获取。filename_hint 用于已装匹配（子串或精确）。",
+  "items": [
+    {
+      "id": "sd15_ckpt_example",
+      "label": "SD1.5 Checkpoint（示例名）",
+      "folder": "checkpoints",
+      "filename_hint": "v1-5-pruned-emaonly",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 4GB",
+      "purpose": "文生基础模型",
+      "required_for": ["txt2img"],
+      "manual_hint": "将 .safetensors 放到 Comfy models/checkpoints/"
+    },
+    {
+      "id": "lora_slot_example",
+      "label": "LoRA 占位（任意已装即可标绿）",
+      "folder": "loras",
+      "filename_hint": "",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "数十～数百 MB",
+      "purpose": "风格/人物 LoRA（W-Tune-3）",
+      "required_for": ["tune3_lora"],
+      "manual_hint": "models/loras/ · 本项仅作目录探测：有任意文件即视为目录可用"
+    },
+    {
+      "id": "controlnet_openpose",
+      "label": "ControlNet · OpenPose（姿势）",
+      "folder": "controlnet",
+      "filename_hint": "openpose",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 1–2GB",
+      "purpose": "锁定人物姿势",
+      "required_for": ["tune4a_pose"],
+      "manual_hint": "文件名含 openpose 的模型放到 models/controlnet/"
+    },
+    {
+      "id": "controlnet_canny",
+      "label": "ControlNet · Canny（线稿）",
+      "folder": "controlnet",
+      "filename_hint": "canny",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 1–2GB",
+      "purpose": "线稿/边缘跟形",
+      "required_for": ["tune4b_lineart"],
+      "manual_hint": "文件名含 canny 放到 models/controlnet/"
+    },
+    {
+      "id": "controlnet_depth",
+      "label": "ControlNet · Depth（深度）",
+      "folder": "controlnet",
+      "filename_hint": "depth",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 1–2GB",
+      "purpose": "深度/块面构图",
+      "required_for": ["tune4c_depth"],
+      "manual_hint": "文件名含 depth 放到 models/controlnet/"
+    },
+    {
+      "id": "ipadapter_plus",
+      "label": "IP-Adapter（参考像/风格）",
+      "folder": "ipadapter",
+      "filename_hint": "ip-adapter",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 100MB–1GB",
+      "purpose": "参考图像不像/风格像",
+      "required_for": ["tune4d_ip"],
+      "manual_hint": "放到 models/ipadapter/（部分安装用 models/style_models）"
+    },
+    {
+      "id": "clip_vision_vit",
+      "label": "CLIP Vision（IP-Adapter 常用）",
+      "folder": "clip_vision",
+      "filename_hint": "CLIP-ViT",
+      "modelscope_id": null,
+      "download_url": null,
+      "size_hint": "约 1–2GB",
+      "purpose": "IP-Adapter 视觉编码",
+      "required_for": ["tune4d_ip"],
+      "manual_hint": "放到 models/clip_vision/"
+    }
+  ]
+}

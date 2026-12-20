@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>项目库 · 方案2（补全）</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .drawer {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .drawer h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 13px;
+    }
+    .adv {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 800px) {
+      .cols, .adv { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <input class="search" placeholder="搜索项目…" />
+      <div class="right"><button type="button" class="btn btn-primary">新建项目</button></div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html" aria-current="page">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="09-states.html">状态标本</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">项目库</h1>
+      <p class="page-desc">B-List 全能力：搜索 / 高级搜索 / 表卡 / 列设置 / # / 勾选批删 / 分页</p>
+
+      <div class="drawer">
+        <h3>高级搜索（展开）</h3>
+        <div class="adv">
+          <div class="field" style="margin:0">
+            <label>名称包含</label>
+            <input placeholder="关键词" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>状态</label>
+            <select><option>全部</option><option>就绪</option><option>导出中</option><option>未连接</option></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label>更新时间</label>
+            <select><option>不限</option><option>今天</option><option>近 7 天</option></select>
+          </div>
+          <button type="button" class="btn btn-primary">应用</button>
+        </div>
+      </div>
+
+      <div class="drawer">
+        <h3>列设置（展开）</h3>
+        <div class="cols">
+          <label><input type="checkbox" checked disabled /> # 序号</label>
+          <label><input type="checkbox" checked /> 名称</label>
+          <label><input type="checkbox" checked /> 更新</label>
+          <label><input type="checkbox" checked /> 版本数</label>
+          <label><input type="checkbox" checked /> 状态</label>
+          <label><input type="checkbox" /> 路径</label>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg">
+          <button type="button" aria-pressed="true">表</button>
+          <a class="btn btn-ghost" href="07b-project-cards.html" style="text-decoration:none">卡</a>
+        </div>
+        <button type="button" class="btn btn-ghost">列宽重置</button>
+        <div style="flex:1"></div>
+        <button type="button" class="btn btn-danger">批量删除（已选 1）</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th><input type="checkbox" /></th>
+              <th class="num">#</th>
+              <th>名称 ↕</th>
+              <th>更新 ↕</th>
+              <th>版本</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" checked /></td><td class="num">1</td><td><a href="07d-project-detail.html">霓虹雨巷 · KV</a></td><td>今天 11:02</td><td>6</td><td><span class="pill pill-ok">就绪</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td class="num">2</td><td><a href="07d-project-detail.html">机甲胸像写实</a></td><td>昨天</td><td>12</td><td><span class="pill pill-ok">就绪</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td class="num">3</td><td>夏日饮品海报底</td><td>08-28</td><td>4</td><td><span class="pill pill-wait">导出中</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td class="num">4</td><td>古风庭院夜</td><td>08-27</td><td>9</td><td><span class="pill pill-ok">就绪</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td class="num">5</td><td>UI 图标板实验</td><td>08-26</td><td>3</td><td><span class="pill pill-fail">未连接</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td class="num">6</td><td>打开库外临时项…</td><td>—</td><td>—</td><td><span class="pill pill-wait">临时</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="toolbar" style="justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn btn-ghost">上一页</button>
+        <span style="font-size:12px;color:var(--text-muted)">每页 50 · 1 / 1</span>
+        <button type="button" class="btn btn-ghost">下一页</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

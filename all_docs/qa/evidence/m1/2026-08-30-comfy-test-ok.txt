@@ -1,0 +1,17 @@
+# M1+ Comfy 正向测通 · 2026-08-30
+
+## 安装
+- App: `<COMFY_APP_DIR>\ComfyUI.exe`
+- Data basePath: `<COMFY_DATA_DIR>`（models/venv 等 junction）
+
+## API
+- URL: `http://127.0.0.1:8000`（Desktop 默认端口）
+- GET /system_stats → 200
+- GPU: NVIDIA GeForce RTX 5060 Ti / pytorch 2.10.0+cu130
+
+## Orchestrator
+- POST /api/v1/settings/comfy/test → ok:true
+- settings.comfy_base_url 已存 `http://127.0.0.1:8000`
+
+## CAP
+- CAP-COMFY-01 正向行为：PASS（本轮）

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设置 · 方案2（补全）</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .wizard-h {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .wizard-h a {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-family: var(--font-ui);
+    }
+    .wizard-h a:last-child { border-right: none; }
+    .wizard-h a.on {
+      background: var(--accent-muted);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .step-block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .step-block h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .step-idx {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: var(--font-ui);
+      margin-bottom: 6px;
+    }
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rec {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 12px;
+      background: var(--bg-elevated);
+    }
+    .rec.pick {
+      border-color: var(--accent);
+      background: var(--accent-muted);
+    }
+    .select-open {
+      margin-top: 10px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 360px;
+    }
+    .select-open div {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .select-open div:last-child { border-bottom: none; }
+    .select-open div:hover,
+    .select-open div[aria-selected="true"] {
+      background: var(--accent-muted);
+    }
+    .states {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .states > div {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      text-align: center;
+    }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 0 32px;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(transparent, var(--bg-app) 28%);
+    }
+    .field.error input { border-color: var(--danger); }
+    .field .err { color: var(--danger); font-size: 12px; }
+    @media (max-width: 900px) {
+      .wizard-h, .rec-grid, .states { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <span class="pill pill-ok">本机已连接</span>
+        <a class="btn btn-ghost" href="01-studio.html">← 回创作</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html" aria-current="page">设置</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">引擎与系统设置</h1>
+      <p class="page-desc">B-Model full：连接 → 当前 → 挑选 · 另含库根 / 主题 / 诊断 · V-Depth C 控件态</p>
+
+      <div class="wizard-h">
+        <a class="on" href="#step1">1 连接</a>
+        <a href="#step2">2 当前引擎</a>
+        <a href="#step3">3 挑选工作流</a>
+      </div>
+
+      <section class="step-block" id="step1">
+        <div class="step-idx">Step 1 · 连接</div>
+        <h2>ComfyUI 与可选本地 LLM</h2>
+        <div class="field" style="max-width:480px;margin-top:14px">
+          <label>Base URL</label>
+          <input value="http://127.0.0.1:8188" />
+          <span style="font-size:12px;color:var(--text-faint)">默认 loopback · 可改内网 GPU</span>
+        </div>
+        <div class="field" style="max-width:480px">
+          <label>本地 LLM API Key（扩写，可选）</label>
+          <input type="password" value="••••••••••••abcd" />
+          <span style="font-size:12px;color:var(--text-faint)">掩码显示 · 仅 localhost</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary">测通</button>
+          <span class="pill pill-ok">上次成功 14:02</span>
+          <span class="pill pill-fail">失败示例：COMFY_DOWN</span>
+        </div>
+      </section>
+
+      <section class="step-block" id="step2">
+        <div class="step-idx">Step 2 · 当前</div>
+        <h2>当前引擎锚点</h2>
+        <p style="margin:8px 0 0;color:var(--text-muted);font-size:13px">
+          ComfyUI 0.3.x · CUDA 可见 · 钉扎包 <strong>studio-flux-v2</strong> · hash a1f3…c92e
+        </p>
+        <div class="rec-grid">
+          <div class="rec pick"><strong>推荐 · 概念原画</strong><br/>txt2img-flux-v2</div>
+          <div class="rec"><strong>推荐 · 海报底图</strong><br/>txt2img-poster-base</div>
+          <div class="rec"><strong>推荐 · 局部重绘</strong><br/>inpaint-detail-v1</div>
+        </div>
+      </section>
+
+      <section class="step-block" id="step3">
+        <div class="step-idx">Step 3 · 挑选</div>
+        <h2>工作流目录与钉扎选择</h2>
+        <button type="button" class="btn btn-secondary" style="margin-top:10px">打开工作流目录…</button>
+        <p style="font-size:12px;color:var(--text-faint);margin:12px 0 0">Select 展开态（质量门禁 Q13）：</p>
+        <div class="select-open">
+          <div aria-selected="true">txt2img-flux-v2 ★ 当前</div>
+          <div>img2img-refine-v1</div>
+          <div>inpaint-detail-v1</div>
+          <div>upscale-4k-tile</div>
+          <div>print-prepare-soft</div>
+        </div>
+      </section>
+
+      <section class="step-block">
+        <div class="step-idx">系统</div>
+        <h2>库根 · 主题 · 可观测</h2>
+        <div class="field" style="max-width:480px;margin-top:12px">
+          <label>库根目录</label>
+          <input value="D:\XFAiImageAgent-data" />
+        </div>
+        <div class="field error" style="max-width:480px">
+          <label>校验错误示范</label>
+          <input value="" placeholder="必填" />
+          <span class="err">库根不能为空</span>
+        </div>
+        <div class="field" style="max-width:280px">
+          <label>主题</label>
+          <select>
+            <option selected>跟随系统</option>
+            <option>浅色（本方案默认皮）</option>
+            <option>深色（可映射方案1皮，实现期）</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="step-block">
+        <div class="step-idx">V-Depth C</div>
+        <h2>控件态矩阵</h2>
+        <div class="states" style="margin-top:12px">
+          <div>默认<br/><button class="btn btn-primary" style="margin-top:8px">生成</button></div>
+          <div>悬停<br/><button class="btn btn-primary" style="margin-top:8px;background:var(--accent-hover)">生成</button></div>
+          <div>禁用<br/><button class="btn btn-primary" style="margin-top:8px" disabled>生成</button></div>
+          <div>加载<br/><button class="btn btn-secondary" style="margin-top:8px">测通中…</button></div>
+          <div>危险<br/><button class="btn btn-danger" style="margin-top:8px">取消</button></div>
+        </div>
+      </section>
+
+      <div class="footer-bar">
+        <button type="button" class="btn btn-primary">保存</button>
+        <button type="button" class="btn btn-secondary">测试连接</button>
+        <button type="button" class="btn btn-ghost">清除 Key</button>
+        <button type="button" class="btn btn-ghost">导出环境清单</button>
+        <button type="button" class="btn btn-ghost">导出诊断包</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

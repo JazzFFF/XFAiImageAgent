@@ -1,0 +1,15 @@
+﻿# M0 evidence · 2026-08-30
+
+## health
+GET http://127.0.0.1:8101/api/v1/health
+HTTP 200
+{"ok":true,"service":"orchestrator","version":"0.1.0"}
+
+## vite
+GET http://127.0.0.1:3101/
+HTTP 200 (dev server up)
+
+## notes
+- Tauri 2 scaffold under code/ui/src-tauri (title XF Image Agent)
+- API client: code/ui/src/api/client.ts
+- No CAP PASS claimed (M0 skeleton only)

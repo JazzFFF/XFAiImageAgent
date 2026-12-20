@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自适应示意 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .frames {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .frames { grid-template-columns: 1fr; } }
+    .device {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .device .label {
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--font-ui);
+      color: var(--text-muted);
+    }
+    .mini-top {
+      height: 36px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 8px;
+    }
+    .mini-tabs {
+      height: 28px;
+      display: flex;
+      gap: 10px;
+      padding: 0 10px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .mini-tabs .on { color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+    .mini-body {
+      display: grid;
+      grid-template-columns: 1fr 72px;
+      height: 160px;
+    }
+    .mini-body.narrow { grid-template-columns: 1fr; height: 200px; }
+    .mini-canvas {
+      background: var(--bg-canvas);
+      display: grid;
+      place-items: center;
+    }
+    .mini-frame {
+      width: 40%;
+      aspect-ratio: 3/4;
+      background: #4a5560;
+      border-radius: 2px;
+    }
+    .mini-rail {
+      border-left: 1px solid var(--border);
+      background: #fff;
+      font-size: 9px;
+      color: var(--text-faint);
+      padding: 8px;
+    }
+    .mini-chat {
+      height: 48px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="index.html">总览</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="01-studio.html">创作</a>
+      <a href="10-adaptive.html" aria-current="page">自适应</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">铺满 · 缩放 · 锚点不变</h1>
+      <p class="page-desc">质量门禁 Q12 · 宽屏保留规格轨；窄屏收起轨，画布+底栏对话锚点仍在</p>
+      <div class="frames">
+        <div class="device">
+          <div class="label">宽 ≥ 1100 · 结构：顶栏 → Tab → 画布|轨 → 底栏对话</div>
+          <div class="mini-top"><span class="mark" style="width:18px;height:18px;border-radius:4px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:8px">XF</span> Image Agent</div>
+          <div class="mini-tabs"><span class="on">创作</span><span>队列</span><span>版本</span><span>交付</span></div>
+          <div class="mini-body">
+            <div class="mini-canvas"><div class="mini-frame"></div></div>
+            <div class="mini-rail">规格轨</div>
+          </div>
+          <div class="mini-chat">底栏对话 · 生成 CTA</div>
+        </div>
+        <div class="device">
+          <div class="label">窄 ~820 · 规格轨隐藏，主锚点不变</div>
+          <div class="mini-top"><span style="font-size:10px">XF Image</span></div>
+          <div class="mini-tabs"><span class="on">创作</span><span>队列</span></div>
+          <div class="mini-body narrow">
+            <div class="mini-canvas"><div class="mini-frame" style="width:36%"></div></div>
+          </div>
+          <div class="mini-chat">底栏对话仍在</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

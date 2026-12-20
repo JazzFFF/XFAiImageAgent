@@ -1,0 +1,29 @@
+﻿M2 verification 2026-08-30
+
+TRUE txt2img:
+- job_id=5d66b7a75d6f42edac41de6bd0c13ba6
+- status=success
+- seed=2145017512
+- workflow_id=txt2img_v1
+- sha256=a437f1a3f1d68e27bde37d64d3dde05c8f7e4ef0db84d1b0b71f198bc6a8d49a
+- path=data/projects/22bd11a75c5d/assets/raw/5d66b7a75d6f42edac41de6bd0c13ba6.png
+- png magic=89-50-4E-47 size=338152
+- current_asset bound=e4b16ab401c745f980a15f1ea042b7f6
+
+Semi-async: submit returned in <100ms with job_id
+
+Idempotency: client_request_id m2-idem-1 → same job_id + idempotent=true
+
+Single-flight: two jobs → max_running_observed=1
+
+Retry-seed: seed=2145017512 → success
+
+Preset/workflow: txt2img_poster_v1 hash=5a1d07bc5175 ≠ txt2img_v1 → success
+
+Expand: available=false used_expand=false (no LLM, does not block)
+
+Empty prompt: EMPTY_PROMPT
+
+Checkpoint: <COMFY_DATA_DIR>\models\checkpoints\v1-5-pruned-emaonly.safetensors (4265146304 bytes exact)
+Comfy: http://127.0.0.1:8000
+Orch: http://127.0.0.1:8101

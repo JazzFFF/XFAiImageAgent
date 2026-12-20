@@ -1,0 +1,7 @@
+﻿M5 verification 2026-08-30
+A4 formula: 2480x3508 PASS
+4k job ece5baf9… success PIL size (3840,3840) long_edge=3840 PASS (real pixels)
+print job 7f9b1e76… success 2480x3508 + 印刷说明.txt PASS
+NO_ASSET without asset PASS
+exports list count=2 missing=0
+method=pillow_lanczos (PRODUCT, not DPI-only)

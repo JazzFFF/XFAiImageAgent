@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>新建项目 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="07-project-library.html">← 返回项目库</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html" aria-current="page">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="page" style="max-width:520px">
+      <h1 class="page-title">新建项目</h1>
+      <p class="page-desc">整页表单（非小弹窗）· 含校验示范</p>
+      <div class="panel">
+        <div class="field">
+          <label>项目名称</label>
+          <input placeholder="例如：霓虹雨巷 KV" />
+        </div>
+        <div class="field" style="border-color:var(--danger)">
+          <label>项目名称（错误态）</label>
+          <input value="" style="border-color:var(--danger)" />
+          <span style="color:var(--danger);font-size:12px">名称不能为空</span>
+        </div>
+        <div class="field">
+          <label>存放位置</label>
+          <select>
+            <option>库根内新建文件夹（推荐）</option>
+            <option>选择库外路径…</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>默认场景预设</label>
+          <select>
+            <option>概念原画</option>
+            <option>写实摄影</option>
+            <option>海报底图</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" class="btn btn-primary">创建并打开创作台</button>
+          <a class="btn btn-ghost" href="07-project-library.html">取消</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

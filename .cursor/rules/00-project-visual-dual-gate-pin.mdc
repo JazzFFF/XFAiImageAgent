@@ -1,0 +1,14 @@
+---
+description: 本仓钉选：功能与视觉同交；禁止实现期擅自降配视觉（00-x / dual-gate）
+alwaysApply: true
+---
+
+# 本仓 · 视觉双门槛钉选
+
+1. 有 UI 的 Task：**行为证据 + 视觉证据** 同交；禁止「可点/测试绿」冒充视觉完成
+2. 实现期禁止擅自选骨架页、降配视觉、用自动化绿顶替 mock/实机视觉证据
+3. 计划中每个 UI Task 须含：Mocks / 行为证据 / 视觉证据 / verify 命令
+4. 对账表使用 **行为 | 视觉** 双列；冻结 CAP 两侧均须达标（或用户书面 DEFER）
+5. 有工程后：`verify:m*:visual` + `verify:cap` / `verify:cap:go`
+6. 技能：`visual-dual-gate-implement`（主防）+ `visual-dual-gate-bootstrap`（落盘）
+7. UI 引擎须经 `sdlc-visual-design` 点菜后再启用 open-design / StyleSeed 等

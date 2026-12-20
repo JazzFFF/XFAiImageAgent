@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>项目详情 · 库管理 · 方案2 07d</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .crumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-family: var(--font-ui);
+    }
+    .crumb a { color: var(--accent); }
+    .head-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .head-row h1 {
+      margin: 0;
+      font-family: var(--font-ui);
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+    .head-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .head-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .usage {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .usage-bar {
+      height: 8px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .usage-bar > span {
+      display: block;
+      height: 100%;
+      width: 42%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+      background: var(--bg-panel);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 0 8px;
+    }
+    .tabs button {
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tabs button[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      min-height: 360px;
+      padding: 12px;
+    }
+    .panel[hidden] { display: none; }
+    .toolbar-mini {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .vcard {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      position: relative;
+    }
+    .vcard .ph {
+      aspect-ratio: 1;
+      background:
+        linear-gradient(135deg, #c5ced8 0%, #7a8794 55%, #3d4650 100%);
+    }
+    .vcard .ph.fail {
+      background: repeating-linear-gradient(
+        -45deg,
+        #eee,
+        #eee 8px,
+        #e2e2e2 8px,
+        #e2e2e2 16px
+      );
+      display: grid;
+      place-items: center;
+      color: var(--danger);
+      font-size: 12px;
+      font-family: var(--font-ui);
+    }
+    .vcard .meta {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .vcard .meta strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .vcard .acts {
+      display: flex;
+      gap: 4px;
+      padding: 0 8px 8px;
+      flex-wrap: wrap;
+    }
+    .vcard .acts .btn { padding: 4px 8px; font-size: 11px; }
+    .badge-main {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 21, 26, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+    }
+    .modal h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+    }
+    .modal p { margin: 0 0 16px; color: var(--text-muted); font-size: 13px; }
+    .modal .field { margin-bottom: 12px; }
+    .modal .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .modal .field input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .gc-list {
+      max-height: 160px;
+      overflow: auto;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <input class="search" placeholder="搜索项目 / 版本…" />
+      <div class="right">
+        <span class="pill pill-ok">本机已连接</span>
+        <a class="btn btn-secondary" href="05-settings.html">连接</a>
+        <a class="btn btn-primary" href="04-export.html">导出</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html" aria-current="page">项目</a>
+      <a href="01e-studio-redesign.html">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+
+    <div class="page">
+      <div class="crumb">
+        <a href="07-project-library.html">项目库</a>
+        <span>/</span>
+        <span>霓虹雨巷 · KV</span>
+        <span style="color:var(--text-faint)">· /projects/:id</span>
+      </div>
+
+      <div class="head-row">
+        <div>
+          <h1 id="proj-title">霓虹雨巷 · KV</h1>
+          <div class="head-meta">
+            6 版本 · 3 会话 · 2 导出 · 更新今天 11:02 ·
+            <span style="color:var(--text-faint)">路径不随改名变动</span>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-secondary" id="btn-rename">改名</button>
+          <a class="btn btn-secondary" href="01e-studio-redesign.html">打开创作</a>
+          <button type="button" class="btn btn-danger" id="btn-del-proj">删除项目</button>
+        </div>
+      </div>
+
+      <div class="usage">
+        <div>
+          <strong style="font-family:var(--font-ui);font-size:13px">占用约 1.2 GB</strong>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">资产 980 MB · 导出 180 MB · 其它 40 MB</span>
+          <div class="usage-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-gc">清理未引用…</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="sessions">会话</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="assets">版本资产</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="exports">导出</button>
+      </div>
+
+      <div class="panel" id="tab-sessions" role="tabpanel">
+        <div class="toolbar-mini">
+          <span style="font-size:12px;color:var(--text-muted)">本项目管理 · 打开进创作台续作</span>
+          <div style="flex:1"></div>
+          <button type="button" class="btn btn-ghost">新建会话</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>更新</th>
+                <th>尝试</th>
+                <th>主图</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>雨巷夜拍 · 续作</td>
+                <td>今天 11:02</td>
+                <td>8</td>
+                <td><span class="pill pill-ok">有</span></td>
+                <td style="text-align:right;white-space:nowrap">
+                  <a class="btn btn-ghost" href="01e-studio-redesign.html">打开</a>
+                  <button type="button" class="btn btn-ghost js-del-session">删除</button>
+                </td>
+              </tr>
+              <tr>
+                <td>会话 · 08-30 21:14</td>
+                <td>昨天</td>
+                <td>3</td>
+                <td><span class="pill pill-ok">有</span></td>
+                <td style="text-align:right;white-space:nowrap">
+                  <a class="btn btn-ghost" href="01e-studio-redesign.html">打开</a>
+                  <button type="button" class="btn btn-ghost js-del-session">删除</button>
+                </td>
+              </tr>
+              <tr>
+                <td>试跑失败留档</td>
+                <td>08-28</td>
+                <td>2</td>
+                <td><span class="pill pill-wait">空</span></td>
+                <td style="text-align:right;white-space:nowrap">
+                  <a class="btn btn-ghost" href="01e-studio-redesign.html">打开</a>
+                  <button type="button" class="btn btn-ghost js-del-session">删除</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" id="tab-assets" role="tabpanel" hidden>
+        <div class="toolbar-mini">
+          <span style="font-size:12px;color:var(--text-muted)">删当前主图会清空指针，不自动换图</span>
+        </div>
+        <div class="thumb-grid">
+          <div class="vcard">
+            <span class="badge-main">主图</span>
+            <div class="ph"></div>
+            <div class="meta"><strong>v6</strong>1024×1024 · 今天</div>
+            <div class="acts">
+              <a class="btn btn-secondary" href="01e-studio-redesign.html">创作</a>
+              <button type="button" class="btn btn-ghost js-del-asset">删除</button>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="ph"></div>
+            <div class="meta"><strong>v5</strong>1024×1024 · 今天</div>
+            <div class="acts">
+              <button type="button" class="btn btn-secondary">设主图</button>
+              <button type="button" class="btn btn-ghost js-del-asset">删除</button>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="ph"></div>
+            <div class="meta"><strong>v4</strong>768×1024 · 昨天</div>
+            <div class="acts">
+              <button type="button" class="btn btn-secondary">设主图</button>
+              <button type="button" class="btn btn-ghost js-del-asset">删除</button>
+            </div>
+          </div>
+          <div class="vcard">
+            <div class="ph fail">失败尝试</div>
+            <div class="meta"><strong>attempt</strong>OOM · 可回填参数</div>
+            <div class="acts">
+              <a class="btn btn-secondary" href="01e-studio-redesign.html">回填</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="tab-exports" role="tabpanel" hidden>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>类型</th>
+                <th>时间</th>
+                <th>路径</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>4K PNG</td>
+                <td>今天 10:40</td>
+                <td style="font-size:12px;color:var(--text-muted)">…/exports/neon-4k.png</td>
+                <td style="text-align:right;white-space:nowrap">
+                  <button type="button" class="btn btn-ghost">打开目录</button>
+                  <button type="button" class="btn btn-ghost js-del-export">删除</button>
+                </td>
+              </tr>
+              <tr>
+                <td>印刷包</td>
+                <td>昨天</td>
+                <td style="font-size:12px;color:var(--text-muted)">…/exports/print-pack/</td>
+                <td style="text-align:right;white-space:nowrap">
+                  <button type="button" class="btn btn-ghost">打开目录</button>
+                  <button type="button" class="btn btn-ghost js-del-export">删除</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 改名 -->
+  <div class="modal-backdrop" id="modal-rename" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>改名项目</h2>
+      <p>仅更新显示名；磁盘文件夹路径不变（P0）。</p>
+      <div class="field">
+        <label for="rename-input">名称</label>
+        <input id="rename-input" value="霓虹雨巷 · KV" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>取消</button>
+        <button type="button" class="btn btn-primary" id="rename-ok">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删项目 -->
+  <div class="modal-backdrop" id="modal-del-proj" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>删除项目？</h2>
+      <p>将删除「霓虹雨巷 · KV」下全部会话、版本与导出，并清除项目目录。此操作不可恢复。</p>
+      <div class="field">
+        <label for="confirm-name">输入项目名确认</label>
+        <input id="confirm-name" placeholder="霓虹雨巷 · KV" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>取消</button>
+        <button type="button" class="btn btn-danger" id="del-proj-ok">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GC -->
+  <div class="modal-backdrop" id="modal-gc" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>清理未引用文件</h2>
+      <p>预览命中 3 个孤儿文件 · 约 86 MB（Lib-2）。确认后才物理删除。</p>
+      <div class="gc-list">
+        masks/orphan-a.png · 12 MB<br />
+        refs/tmp-upload.png · 4 MB<br />
+        assets/_lost-xyz.png · 70 MB
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>取消</button>
+        <button type="button" class="btn btn-danger" data-close>删除列出项</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认 -->
+  <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="confirm-title">确认删除？</h2>
+      <p id="confirm-body">将同时删除磁盘文件（默认 purge）。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>取消</button>
+        <button type="button" class="btn btn-danger" data-close>删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tabs [role="tab"]')
+    const panels = {
+      sessions: document.getElementById('tab-sessions'),
+      assets: document.getElementById('tab-assets'),
+      exports: document.getElementById('tab-exports'),
+    }
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab
+        tabs.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'))
+        Object.entries(panels).forEach(([k, el]) => {
+          el.hidden = k !== id
+        })
+      })
+    })
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open')
+    }
+    function closeModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'))
+    }
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeModals))
+    document.querySelectorAll('.modal-backdrop').forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) closeModals()
+      })
+    })
+
+    document.getElementById('btn-rename').onclick = () => openModal('modal-rename')
+    document.getElementById('btn-del-proj').onclick = () => openModal('modal-del-proj')
+    document.getElementById('btn-gc').onclick = () => openModal('modal-gc')
+    document.getElementById('rename-ok').onclick = () => {
+      const v = document.getElementById('rename-input').value.trim()
+      if (v) document.getElementById('proj-title').textContent = v
+      closeModals()
+    }
+    document.getElementById('del-proj-ok').onclick = () => {
+      const ok = document.getElementById('confirm-name').value.trim() === '霓虹雨巷 · KV'
+      if (!ok) {
+        alert('请输入完整项目名确认')
+        return
+      }
+      location.href = '07-project-library.html'
+    }
+
+    function bindConfirm(sel, title, body) {
+      document.querySelectorAll(sel).forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('confirm-title').textContent = title
+          document.getElementById('confirm-body').textContent = body
+          openModal('modal-confirm')
+        })
+      })
+    }
+    bindConfirm('.js-del-session', '删除会话？', '将删除该会话消息与关联资产文件（默认 purge）。')
+    bindConfirm('.js-del-asset', '删除资产？', '若为主图将清空会话主图指针，不自动换图。')
+    bindConfirm('.js-del-export', '删除导出？', '删除导出记录并清除导出文件。')
+  </script>
+</body>
+</html>

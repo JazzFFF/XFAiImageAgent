@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="utf-8">
+<!-- 
+	This website is powered by TYPO3 - inspiring people to share!
+	TYPO3 is a free open source Content Management Framework initially created by Kasper Skaarhoj and licensed under GNU/GPL.
+	TYPO3 is copyright 1998-2026 of Kasper Skaarhoj. Extensions are copyright of their respective owners.
+	Information and contribution at https://typo3.org/
+-->
+
+
+
+<title>404</title>
+<meta name="generator" content="TYPO3 CMS">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="stylesheet" href="/typo3temp/assets/compressed/merged-1573371c9a32a9738d321c8d67a4825a-ee2f5e2b2b007d58680c4ecc292e7879.css.gz?1785763295" media="all">
+
+
+<script src="/typo3temp/assets/compressed/merged-9850757e9170708af927e4bb2b1ab766-25f3641bbabc1e54e175b1ae6eea7b28.js.gz?1727705292"></script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="/static/Favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/Favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/static/Favicon/favicon-16x16.png">
+<link rel="manifest" href="/static/Favicon/site.webmanifest">
+<link rel="mask-icon" href="/static/Favicon/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="shortcut icon" href="/static/Favicon/favicon.ico">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="msapplication-config" content="/static/Favicon/browserconfig.xml">
+<meta name="theme-color" content="#ffffff"><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="575af8d1-7523-413b-8329-c539e471e840" data-blockingmode="auto" type="text/javascript"></script>
+<script>!(function (s, a, l, e, sv, i, ew, er) {try {(a =s[a] || s[l] || function () {throw "no_xhr";}),(sv = i = "https://salesviewer.org"),(ew = function(x){(s = new Image()), (s.src = "https://salesviewer.org/tle.gif?sva=h8B6e0D3Y3t5&u="+encodeURIComponent(window.location)+"&e=" + encodeURIComponent(x))}),(l = s.SV_XHR = function (d) {return ((er = new a()),(er.onerror = function () {if (sv != i) return ew("load_err");
+(sv = "https://www.salesviewer.com/t"), setTimeout(l.bind(null, d), 0);}),(er.onload = function () {(s.execScript || s.eval).call(er, er.responseText);}),er.open("POST", sv, !0),(er.withCredentials = true),er.send(d),er);}),l("h_json=" + 1 * ("JSON" in s && void 0 !== JSON.parse) + "&h_wc=1&h_event=" + 1 * ("addEventListener" in s) + "&sva=" + e);} catch (x) {ew(x)}})(window, "XDomainRequest", "XMLHttpRequest", "h8B6e0D3Y3t5");</script>
+<noscript><img src="https://salesviewer.org/h8B6e0D3Y3t5.gif" style="visibility:hidden;" /></noscript><script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/d138af844d6ebc76b8bbe7cdf/c54c4f6d5c94665c2bc5a1588.js");</script><script> var _paq = window._paq = window._paq || [];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']); var urlParams = new URLSearchParams(window.location.search);var searchQuery = urlParams.get('tx_indexedsearch_pi2[sword]');if (searchQuery) _paq.push(['trackSiteSearch', searchQuery, false, false]);(function() {var u="https://fogra.org/matomo/";_paq.push(['setTrackerUrl', u+'matomo.php']);_paq.push(['setSiteId', '1']);var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);})();</script>
+</head>
+<body>
+
+
+
+
+
+
+
+<div class="l">
+  
+
+
+
+
+<header class="l-header sticky-top l-header_overlay">
+  <div class="corner">
+    <img src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/splash-red.svg" alt="" class="object-img">
+  </div>
+  <div class="l-header__inner">
+    <div class="moved-header-above-xl d-none d-xl-block"></div>
+    <div class="navbar navbar-expand-xl navbar-light l-header__main">
+      <div class="container d-xl-flex align-items-center">
+        <a class="navbar-brand" href="/">
+          <img src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/fogra-red.svg" width="129" height="43" alt="" />
+        </a>
+        <button id="header__button" class="navbar-toggler hamburger" type="button" data-toggle="collapse" data-target="#header-nav">
+          <div class="hamburger__inner"></div>
+        </button>
+        <div class="navbar-collapse collapse" id="header-nav">
+          <div class="moved-header-above-sm d-block d-xl-none">
+
+            <div class="l-header__above">
+              <div class="container">
+                <div class="row no-gutters justify-content-end navbar-top">
+                  <div class="col-12">
+                    <nav class="mainnav">
+                      <ul class="navlist d-flex flex-wrap flex-column flex-xl-row justify-content-xl-end">
+                        
+                          
+                            <li class="navlist__item">
+                              <!-- 94 -->
+                              <a class="navlist__link " href="/anmelden">Anmelden</a>
+                            </li>
+                          
+                            <li class="navlist__item">
+                              <!-- 22 -->
+                              <a class="navlist__link " href="/mitgliederbereich">Mitgliederbereich</a>
+                            </li>
+                          
+                            <li class="navlist__item">
+                              <!-- 21 -->
+                              <a class="navlist__link " href="/shop">Shop</a>
+                            </li>
+                          
+                            <li class="navlist__item">
+                              <!-- 19 -->
+                              <a class="navlist__link " href="/newsletter">Newsletter</a>
+                            </li>
+                          
+                            <li class="navlist__item">
+                              <!-- 18 -->
+                              <a class="navlist__link " href="/kontakt">Kontakt</a>
+                            </li>
+                          
+                        
+                        
+                          
+                        
+                          
+                            <li class="navlist__item"><a href="/en/404" class="navlist__link">English</a></li>
+                          
+                        
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <nav class="mainnav">
+            <div class="row">
+              <div class="col-12 col-xl-6">
+                
+  
+    <ul class="navlist navlist_level-0  d-xl-flex justify-content-end pr-xl-r10" id="navchild9">
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Forschen</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/forschen">Forschen</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/medienvorstufe">| Medienvorstufe</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/offsetdruck">| Offsetdruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/digitaldruck">| Digitaldruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/verpackung-druckweiterverarbeitung">| Verpackung &amp; Druckweiterverarbeitung</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/material-umwelt">| Material &amp; Umwelt</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/sicherheitsanwendungen">| Sicherheitsanwendungen</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/forschen/foerderung">| Förderung</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Prüfen</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/pruefen">Prüfen</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/medienvorstufe">| Medienvorstufe</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/offsetdruck">| Offsetdruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/digitaldruck">| Digitaldruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/verpackung-druckweiterverarbeitung">| Verpackung &amp; Druckweiterverarbeitung</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/material-umwelt">| Material &amp; Umwelt</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/sicherheitsanwendungen">| Sicherheitsanwendungen</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/pruefen/laborausstattung">| Laborausstattung</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Zertifizieren</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/zertifizieren">Zertifizieren</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/medienvorstufe">| Medienvorstufe</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/offsetdruck">| Offsetdruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/digitaldruck">| Digitaldruck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/verpackung-druckweiterverarbeitung">| Verpackung &amp; Druckweiterverarbeitung</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/material-umwelt">| Material &amp; Umwelt</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/zertifizieren/zertifizierte-partner-und-unternehmen">| Zertifizierte Personen, Unternehmen und Produkte</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+    </ul>
+  
+
+              </div>
+              <div class="col-12 col-xl-6">
+                
+  
+    <ul class="navlist navlist_level-0  d-xl-flex justify-content-start pl-xl-r10" id="navchild10">
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Weiterbilden</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/weiterbilden">Weiterbilden</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/weiterbilden/schulungen-farbmanagement">| Farbmanagement</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/weiterbilden/druckproduktion">| Druckproduktion</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/weiterbilden/weiterverarbeitung">| Weiterverarbeitung</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/weiterbilden/schulungen-ki">| KI</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/weiterbilden/fogra-web-academy">| Fogra Web Academy</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Veranstaltungen</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/veranstaltungen">Veranstaltungen</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/veranstaltungen/symposium-uv-druck">| Symposium UV-Druck</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/veranstaltungen/colour-management-symposium">| Colour Management Symposium</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/veranstaltungen/digitaldruck-trifft-offset">| Digitaldruck trifft Offset</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Über uns</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/ueber-uns">Über uns</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/philosophie">| Philosophie</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/organisation">| Organisation</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/vorstand-beiraete">| Technische Beiräte</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/presse">| Presse</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/stories">| Stories</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/stellenangebote">| Stellenangebote</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/ueber-uns/geschichte-ausblick">| Geschichte &amp; Ausblick</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+        
+            <li class="navlist__item dropdown ">
+              <span class="navlist__link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Downloads</span>
+              
+  
+    <ul class="navlist navlist_level-1 collapse dropdown-menu" id="navchild">
+      <li class="navlist__item">
+        <a class="navlist__link navlist__link-first" href="/downloads">Downloads</a>
+      </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/veroeffentlichungen">| Veröffentlichungen</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/arbeitswerkzeuge">| Arbeitswerkzeuge</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/mediathek">| Mediathek</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/technische-beiraete">| Technische Beiräte</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/pso-partner">| PSO-Partner</a>
+        </li>
+      
+        <li class="navlist__item">
+          <a class="navlist__link " href="/downloads/digital-print-partner">| Digital Print Partner</a>
+        </li>
+      
+    </ul>
+  
+
+            </li>
+          
+      
+    </ul>
+  
+
+              </div>
+            </div>
+          </nav>
+          <div class="moved-header-below-sm d-block d-xl-none">
+            <div class="l-header__below">
+              <div class="container d-flex align-items-center pl-xl-r11">
+                <div class="row justify-content-center flex-grow-1">
+                  <div class="col-12 col-xl-5 order-1 order-xl-0">
+                    <div class="d-flex justify-content-xl-end">
+                      <div class="topic-selection d-flex align-items-center justify-content-between">
+                        <p class="mb-0 rotis-sans">Für welches Thema interessieren Sie sich?</p>
+                        <svg data-src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/arrow-left.svg" class="icon topic-selection__button"></svg>
+                      </div>
+                    </div>
+                    <div class="moved-topic-submenu-sm d-xl-none"></div>
+                  </div>
+                  <div class="col-12 col-xl-5 order-0 order-xl-1">
+                    <form action="/search?tx_indexedsearch_pi2%5Baction%5D=search&amp;tx_indexedsearch_pi2%5Bcontroller%5D=Search&amp;cHash=52bca01de858cae31ea49578fccab048" method="POST" class="search-box" >
+
+                      <input type="hidden" name="tx_indexedsearch_pi2[search][_sections]" value="0"/>
+                      <input type="text" name="tx_indexedsearch_pi2[search][sword]"
+                             value=""
+                             data="{value: ''}"
+                             class="form-control mb-0 pr-r5"
+                             placeholder="Womit können wir Ihnen helfen?"/>
+                      <button type="submit" class="btn" id="button-search" name="search[submit_button]" value="">
+                        <svg data-src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/search.svg" class="icon"></svg>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+                <div class="flex-shrink-0">
+                  <div class="moved-social-media-cnt-xl d-none d-xl-block"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="moved-social-media-cnt-sm d-block d-xl-none mt-r4 mb-r5">
+            <div class="social-media-cnt">
+              <ul class="social-media d-flex flex-wrap align-items-center justify-content-center">
+                
+                
+                  <li><a href="http://www.linkedin.com/company/fogra-org" target="_blank"><svg data-src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/linked_in.svg" class="icon ml-r1 mr-r1"></svg></a></li>
+                
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="moved-header-below-xl d-none d-xl-block">
+
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+  <div class="page-content">
+    <div class="topic-submenu">
+      <div class="container">
+        <div class="row no-gutters bg-white">
+          <div class="col-12 col-xl-8">
+            <div class="h-100 p-r1 p-md-r2 py-xl-r6 pl-xl-r5 pr-xl-r6">
+              <div class="topic-navlist__heading mb-r3">Themen</div>
+              
+
+
+  <ul class="topic-navlist topic-navlist_level-0" id="navchild">
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen">Übersicht</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/medienvorstufe">| Medienvorstufe</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/offsetdruck">| Offsetdruck</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/digitaldruck">| Digitaldruck</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/verpackung-druckweiterverarbeitung">| Verpackung &amp; Druckweiterverarbeitung</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/material-umwelt">| Material &amp; Umwelt</a>
+          </li>
+        
+    
+      
+          <li class="topic-navlist__item2">
+            <a class="topic-navlist__link" href="/themen/funktionale-produkte-identitaetskarten">| Sicherheitsanwendungen</a>
+          </li>
+        
+    
+  </ul>
+
+
+
+
+
+            </div>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="bg-light-blue h-100 p-r2 py-xl-r6 pl-xl-r5 pr-xl-r6">
+              <picture>
+                <source media="only screen and (max-width: 500px)" srcset="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Images/img-topics-300.jpg">
+                  <source media="only screen and (min-width: 501px)" srcset="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Images/img-topics-430.jpg">
+                <img src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Images/img-topics-430.jpg" alt="" class="object-img h-auto mb-r3">
+              </picture>
+              <div class="fs-16 text-center">Alle Fogra-Mitarbeitenden stehen für Forschen, Prüfen und Zertifizieren.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="moved-topic-submenu-xl"></div>
+    <!--TYPO3SEARCH_begin-->
+    
+  
+<div id="c9545" class="frame"><section
+    class="wrapper  pt-r8 pb-r8 "><div class="wrapper__content container"><div id="c9546" class="frame"><div
+      class="row frame-row"><div
+          class="col col-12"><div id="c9547" class="frame"><header
+        class="frame__head mb-2 mb-lg-3 frame__head_icon-above"><div class="frame__headings"><h2 class="frame__header">404</h2></div></header></div><div id="c20654" class="frame"><p>Seite nicht gefunden!</p><p>&nbsp;</p><p>Gründe dafür können sein, dass Sie eine falsche oder veraltete URL aufgerufen haben.&nbsp;<br> Bitte überprüfen Sie das.</p><p>Vielleicht können Sie den gewünschten Inhalt über unsere Starsteite finden.</p><p>&nbsp;</p><p><a href="https://tegeler-gruppe.de/" target="_blank" class="btn-teaser" title="Zur Startseite" rel="noreferrer"></a></p><p><span class="btn-teaser__text"><a href="/" class="btn btn-red" title="Zur Startseite">Zur Startseite</a></span></p></div></div></div></div></div></section></div>
+
+
+
+    <!--TYPO3SEARCH_end-->
+  </div>
+
+  <footer class="l-footer">
+    <div class="corner">
+      <img src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/splash-white.svg" alt="" class="object-img">
+    </div>
+    <div class="container py-r2 py-md-r3">
+      <div class="row mb-r2 mb-md-r3 mb-xl-r4 no-gutters">
+        <div class="col-12 text-center mb-r2 mb-md-r3">
+          <img src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/fogra.svg" alt="" class="fogra-logo">
+        </div>
+        <div class="col-12 mb-r1">
+          <ul class="footer-nav-1 d-flex flex-wrap justify-content-center text-uppercase flex-column flex-md-row pb-r2 pb-md-0">
+            
+              
+                <li>
+                  <a href="/forschen">Forschen</a>
+                </li>
+              
+                <li>
+                  <a href="/pruefen">Prüfen</a>
+                </li>
+              
+                <li>
+                  <a href="/zertifizieren">Zertifizieren</a>
+                </li>
+              
+            
+            
+              
+                <li>
+                  <a href="/weiterbilden">Weiterbilden</a>
+                </li>
+              
+                <li>
+                  <a href="/veranstaltungen">Veranstaltungen</a>
+                </li>
+              
+                <li>
+                  <a href="/ueber-uns">Über uns</a>
+                </li>
+              
+                <li>
+                  <a href="/downloads">Downloads</a>
+                </li>
+              
+            
+          </ul>
+        </div>
+        <div class="col-12">
+          <ul class="footer-nav-2 d-flex flex-wrap justify-content-center flex-column flex-md-row pb-r2 pb-md-0">
+            
+              
+                <li>
+                  <a href="/anmelden">Anmelden</a>
+                </li>
+              
+                <li>
+                  <a href="/mitgliederbereich">Mitgliederbereich</a>
+                </li>
+              
+                <li>
+                  <a href="/shop">Shop</a>
+                </li>
+              
+                <li>
+                  <a href="/newsletter">Newsletter</a>
+                </li>
+              
+                <li>
+                  <a href="/kontakt">Kontakt</a>
+                </li>
+              
+            
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-xl-4 order-1 order-xl-0 mb-r3 mb-md-2 mb-xl-0">
+          <ul class="social-media d-flex flex-wrap align-items-center justify-content-center justify-content-xl-start">
+            
+            
+              <li><a href="http://www.linkedin.com/company/fogra-org" target="_blank"><svg data-src="/_assets/d8b42de1516cc01fa632ad5e3a3a0732/Icons/linked_in.svg" class="icon mr-r1 mr-xl-r2"></svg></a></li>
+            
+            
+          </ul>
+        </div>
+        <div class="col-12 col-xl-4 order-0 order-xl-1">
+          <ul class="footer-nav-3 d-flex flex-wrap justify-content-center flex-column flex-md-row mb-r3 mb-md-r2 mb-xl-0">
+            
+              
+                <li>
+                  <a href="/impressum">Impressum</a>
+                </li>
+              
+                <li>
+                  <a href="/agb">AGB</a>
+                </li>
+              
+                <li>
+                  <a href="/datenschutzerklaerung">Datenschutzerklärung</a>
+                </li>
+              
+            
+          </ul>
+        </div>
+        <div class="col-12 col-xl-4 text-center text-xl-right order-2">
+          <div class="m-0 font-weight-bold">© 2026 by Fogra Forschungsinstitut für Medientechnologien e.V.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button class="go-top"><i class="go-top__icon"></i></button>
+</div>
+
+<script src="/typo3temp/assets/compressed/merged-4938192202eb1e7e6285f4248221210d-ec189c2b10b5c0d6c351dd4ce64f4f91.js.gz?1785763295"></script>
+
+
+</body>
+</html>

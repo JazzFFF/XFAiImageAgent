@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创作台 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <input class="search" placeholder="搜索项目 / 版本 / 任务…" />
+      <div class="right">
+        <span class="pill pill-ok">本机已连接</span>
+        <a class="btn btn-ghost" href="01b-studio-empty.html">空画布</a>
+        <a class="btn btn-ghost" href="01c-studio-loading.html">生成中</a>
+        <a class="btn btn-ghost" href="01d-studio-mask.html">蒙版</a>
+        <a class="btn btn-secondary" href="05-settings.html">连接</a>
+        <a class="btn btn-primary" href="04-export.html">导出</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html" aria-current="page">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="workspace">
+      <div class="canvas-col">
+        <div class="canvas-stage">
+          <div style="position:absolute;left:16px;top:16px;display:flex;gap:6px">
+            <button type="button" class="btn btn-secondary">蒙版</button>
+            <button type="button" class="btn btn-secondary">等比</button>
+            <button type="button" class="btn btn-ghost">适应窗口</button>
+          </div>
+          <div class="frame">v3 · 1024×1365 · 预览</div>
+          <div style="position:absolute;right:16px;bottom:16px;font-size:12px;color:var(--text-muted);background:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:4px">
+            画布优先 · 对话在下方
+          </div>
+        </div>
+        <div class="chat-dock">
+          <div class="chat-stream">
+            <div class="bubble me">赛博朋克雨夜街道，霓虹招牌，电影感</div>
+            <div class="bubble">已落盘 v3 · 种子 482910 · 钉扎工作流 txt2img-flux-v2</div>
+            <div class="bubble me">整体更暗，加强地面反光</div>
+            <div class="bubble">已入队全局重绘 · 可在「队列」查看进度</div>
+          </div>
+          <div class="compose-box">
+            <textarea placeholder="继续改图，或描述新画面…"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label style="font-size:12px;color:var(--text-muted)"><input type="checkbox" checked /> 扩写</label>
+              <div style="flex:1"></div>
+              <button type="button" class="btn btn-secondary">清空</button>
+              <button type="button" class="btn btn-primary">生成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="rail">
+        <h3>规格</h3>
+        <div class="field">
+          <label>场景</label>
+          <select><option>概念原画</option><option>写实</option><option>海报底图</option></select>
+        </div>
+        <div class="field">
+          <label>种子</label>
+          <input value="482910" readonly />
+        </div>
+        <div class="field">
+          <label>工作流</label>
+          <input value="txt2img-flux-v2" readonly />
+        </div>
+        <h3 style="margin-top:20px">快捷</h3>
+        <a class="btn btn-secondary" style="width:100%;margin-bottom:8px" href="03-versions.html">打开版本轨</a>
+        <a class="btn btn-secondary" style="width:100%" href="02-queue.html">查看队列</a>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+﻿M4 verification 2026-08-30
+
+PROMPT_TOO_LONG: >4000 chars → rejected
+Cancel: job e5dd9760… status=cancelled, asset=null, session current unchanged
+Cancel note: 取消已发/结果丢弃
+Queue poll: 1500ms (<=2s)
+Tauri: tray-icon + CloseRequested prevent + xfai://close-requested emit; cargo check Finished

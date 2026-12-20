@@ -1,0 +1,42 @@
+{
+  "exported_at": "2026-08-30T23:16:58+08:00",
+  "service": "orchestrator",
+  "version": "0.6.0",
+  "data_root": "<PROJECT_ROOT>\\data",
+  "checks": [
+    {
+      "id": "comfy",
+      "label": "Comfy 可达",
+      "status": "fail",
+      "detail": "无法连接 ComfyUI（连接被拒绝或未启动） · http://127.0.0.1:8000"
+    },
+    {
+      "id": "disk",
+      "label": "库根可写",
+      "status": "ok",
+      "detail": "可写 · 路径 <PROJECT_ROOT>\\data · 剩余 80.1 GB"
+    },
+    {
+      "id": "gpu",
+      "label": "GPU",
+      "status": "fail",
+      "detail": "不可见（Comfy 未通）"
+    },
+    {
+      "id": "workflows",
+      "label": "钉扎工作流",
+      "status": "ok",
+      "detail": "齐全"
+    },
+    {
+      "id": "cloud_sdk",
+      "label": "公网出图 SDK",
+      "status": "ok",
+      "detail": "未加载"
+    }
+  ],
+  "privacy": {
+    "cloud_outpainting_sdk": "none",
+    "note": "主路径仅本机 Comfy；无公网出图 SDK"
+  }
+}

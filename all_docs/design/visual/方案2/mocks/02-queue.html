@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>队列 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <span class="pill pill-run">执行中</span>
+        <a class="btn btn-ghost" href="02b-queue-empty.html">空队列</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="02-queue.html" aria-current="page">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">任务队列</h1>
+      <p class="page-desc">单执行闸门 · 预排队可视化 · 取消不假成功</p>
+      <div class="panel" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="font-family:var(--font-ui)">job_1a2b · img2img</strong>
+          <span class="pill pill-run">62%</span>
+        </div>
+        <p style="margin:0 0 10px;color:var(--text-muted);font-size:13px">加强地面反光 · step 18/30</p>
+        <div class="progress"><span style="width:62%"></span></div>
+        <div style="margin-top:14px"><button type="button" class="btn btn-danger">取消当前</button></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th class="num">#</th><th>类型</th><th>摘要</th><th>状态</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>export-4k</td><td>长边 3840</td><td><span class="pill pill-wait">排队</span></td><td><button class="btn btn-ghost">移出</button></td></tr>
+            <tr><td class="num">2</td><td>txt2img</td><td>雨巷变体</td><td><span class="pill pill-wait">排队</span></td><td><button class="btn btn-ghost">移出</button></td></tr>
+            <tr><td class="num">3</td><td>inpaint</td><td>招牌区</td><td><span class="pill pill-fail">已取消</span></td><td></td></tr>
+            <tr><td class="num">4</td><td>txt2img</td><td>首句</td><td><span class="pill pill-ok">成功</span></td><td></td></tr>
+            <tr><td class="num">5</td><td>txt2img</td><td>测失败</td><td><span class="pill pill-fail">COMFY_DOWN</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

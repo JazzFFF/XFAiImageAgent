@@ -1,0 +1,2 @@
+app.db exists=True size=94208
+project_tree=['assets', 'masks', 'meta', 'assets\\exports', 'assets\\raw', 'assets\\exports\\7f9b1e764b0244d297eff444decbe676-print']

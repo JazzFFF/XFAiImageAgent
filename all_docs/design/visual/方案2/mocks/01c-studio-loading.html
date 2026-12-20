@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创作台 · 生成中 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(238, 240, 243, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 2;
+    }
+    .veil .bar {
+      width: min(280px, 70%);
+      height: 4px;
+      background: var(--bg-hover);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .veil .bar > span {
+      display: block;
+      height: 100%;
+      width: 46%;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <span class="pill pill-run">执行中</span>
+        <a class="btn btn-ghost" href="01-studio.html">完成态</a>
+        <a class="btn btn-danger" href="02-queue.html">取消…</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html" aria-current="page">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="workspace">
+      <div class="canvas-col">
+        <div class="canvas-stage">
+          <div class="frame" style="opacity:0.55">上一版预览变淡</div>
+          <div class="veil">
+            <div style="font-family:var(--font-ui);font-weight:600;color:var(--accent)">生成中 46%</div>
+            <div class="bar"><span></span></div>
+            <div style="font-size:12px;color:var(--text-muted)">img2img · step 14/30 · 可取消</div>
+            <a class="btn btn-danger" href="02-queue.html">取消任务</a>
+          </div>
+        </div>
+        <div class="chat-dock">
+          <div class="chat-stream">
+            <div class="bubble me">整体更暗，加强地面反光</div>
+            <div class="bubble">已入队 · 正在执行…</div>
+          </div>
+          <div class="compose-box">
+            <textarea disabled placeholder="生成中，输入暂锁或仍可排队（产品：排队）…"></textarea>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn btn-secondary">加入排队</button>
+              <button type="button" class="btn btn-primary" disabled>生成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="rail">
+        <h3>当前 Job</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin:0">job_1a2b<br/>种子 482910</p>
+        <a class="btn btn-secondary" style="width:100%;margin-top:12px" href="02-queue.html">打开队列</a>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

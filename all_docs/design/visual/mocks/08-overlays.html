@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浮层合集 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .stage {
+      position: relative;
+      min-height: 70vh;
+      background: var(--bg-app);
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: grid;
+      place-items: center;
+    }
+    .modal {
+      width: min(420px, 92vw);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .dropdown-demo {
+      position: absolute;
+      top: 80px;
+      right: 40px;
+      width: 200px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .dropdown-demo button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dropdown-demo button:hover { background: var(--bg-hover); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <div class="spacer"></div>
+      <a class="btn btn-ghost" href="index.html">总览</a>
+    </header>
+    <div class="content stage">
+      <p style="color:var(--text-muted)">浮层合集：退出确认 Modal · 菜单展开 · Toast</p>
+      <div class="dropdown-demo" aria-label="视图菜单展开">
+        <button type="button">创作主台</button>
+        <button type="button">任务队列</button>
+        <button type="button">历史版本</button>
+        <button type="button">导出…</button>
+      </div>
+      <div class="modal-backdrop">
+        <div class="modal" role="dialog" aria-labelledby="exit-title">
+          <h2 id="exit-title" style="margin:0 0 8px;font-family:var(--font-ui);font-size:16px">仍有任务进行中</h2>
+          <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px">退出前请选择：等待当前任务完成，或中止后退出。</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="btn btn-primary">等完再退出</button>
+            <button type="button" class="btn btn-danger">中止并退出</button>
+            <button type="button" class="btn btn-ghost">取消</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast">已取消任务 job_1a2b · 主资产未变更</div>
+    </div>
+  </div>
+</body>
+</html>

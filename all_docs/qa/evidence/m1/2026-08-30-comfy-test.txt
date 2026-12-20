@@ -1,0 +1,27 @@
+# M1 evidence · 2026-08-30
+
+## GET /api/v1/health
+ok=true data_root=<PROJECT_ROOT>\data
+
+## GET /api/v1/settings
+active_workflow=txt2img_v1 pinned under code/workflows/
+library_root_effective=<PROJECT_ROOT>\data
+
+## POST /api/v1/settings/comfy/test
+ok=false code=COMFY_DOWN
+（本机未启 Comfy — 真失败，非 stub 成功）
+
+## POST /api/v1/projects
+创建项目后磁盘出现 data/projects/<id>/assets/{raw,exports} masks meta
+
+## T-SPIKE-01
+SPIKE_STATUS=BLOCKED_NO_COMFY
+钉扎工作流已落盘；禁止用样张顶门禁。启动 Comfy 并替换 ckpt_name 后重跑 scripts/spike_comfy.py
+
+## UI
+Vite build OK；tokens.css 自方案2 拷贝；壳层 AppShell + Settings/Studio 同交结构
+
+## CAP 声称
+- CAP-COMFY-01：行为 PASS（测通失败路径）
+- CAP-UI-05：视觉结构 PASS（严格度 A）；建议补截图
+- 其余 CAP：未宣称完成

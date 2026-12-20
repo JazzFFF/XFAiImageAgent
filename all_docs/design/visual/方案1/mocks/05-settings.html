@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设置 · Comfy 连接 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .steps { display: grid; gap: 16px; }
+    .step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      padding: 20px;
+    }
+    .step h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+    }
+    .step .idx {
+      color: var(--accent);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .rec-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rec {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 12px;
+    }
+    .rec strong { display: block; margin-bottom: 4px; }
+    .footer-bar {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      gap: 8px;
+      padding: 16px 0;
+      background: linear-gradient(transparent, var(--bg-app) 30%);
+    }
+    .select-open {
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      margin-top: 8px;
+    }
+    .select-open div {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .select-open div:hover, .select-open div[aria-selected="true"] {
+      background: var(--accent-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <div class="spacer"></div>
+      <a class="btn btn-ghost" href="01-studio.html">← 返回</a>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="section-label">系统</div>
+        <a class="nav-item" href="05-settings.html" aria-current="page">设置</a>
+        <a class="nav-item" href="06-onboarding.html">首次引导</a>
+        <a class="nav-item" href="01-studio.html">创作主台</a>
+      </aside>
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <h1>设置 · 引擎连接</h1>
+            <p class="sub">B-Model 三步：连接 → 当前引擎 → 挑选工作流 · 默认不出公网</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="steps">
+            <section class="step">
+              <div class="idx">STEP 1 · 连接</div>
+              <h2>ComfyUI 地址</h2>
+              <div class="field" style="margin-top:12px;max-width:480px">
+                <label>Base URL</label>
+                <input value="http://127.0.0.1:8188" />
+                <span class="hint">默认本机 loopback · 可改内网 GPU 机</span>
+              </div>
+              <div class="field" style="margin-top:12px;max-width:480px">
+                <label>可选 · 本地 LLM API Key（扩写）</label>
+                <input type="password" value="••••••••••••" />
+                <span class="hint">掩码显示 · 仅 localhost</span>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+                <button type="button" class="btn btn-secondary">测通</button>
+                <span class="badge badge-ok">上次成功 · 14:02</span>
+              </div>
+            </section>
+            <section class="step">
+              <div class="idx">STEP 2 · 当前</div>
+              <h2>当前引擎锚点</h2>
+              <p style="color:var(--text-muted);font-size:13px;margin:8px 0 0">ComfyUI 0.3.x · CUDA · 工作流包「studio-flux-v2」已钉扎</p>
+              <div class="rec-cards">
+                <div class="rec"><strong>推荐 · 概念原画</strong>txt2img-flux-v2</div>
+                <div class="rec"><strong>推荐 · 海报底图</strong>txt2img-poster-base</div>
+                <div class="rec"><strong>推荐 · 局部重绘</strong>inpaint-detail-v1</div>
+              </div>
+            </section>
+            <section class="step">
+              <div class="idx">STEP 3 · 挑选</div>
+              <h2>工作流目录</h2>
+              <button type="button" class="btn btn-secondary" style="margin-top:8px">打开工作流目录…</button>
+              <p style="font-size:12px;color:var(--text-faint);margin:8px 0">选择（展开态示范）：</p>
+              <div class="select-open" style="max-width:360px">
+                <div aria-selected="true">txt2img-flux-v2 ★</div>
+                <div>img2img-refine-v1</div>
+                <div>inpaint-detail-v1</div>
+                <div>upscale-4k-tile</div>
+              </div>
+            </section>
+            <section class="step">
+              <div class="idx">库根 · 主题</div>
+              <div class="field" style="max-width:480px">
+                <label>库根目录</label>
+                <input value="D:\XFAiImageAgent-data" />
+              </div>
+              <div class="field error" style="max-width:480px;margin-top:12px">
+                <label>校验错误示范</label>
+                <input value="" placeholder="必填" />
+                <span class="err">库根不能为空</span>
+              </div>
+              <div class="field" style="max-width:280px;margin-top:12px">
+                <label>主题</label>
+                <select>
+                  <option>跟随系统</option>
+                  <option>深色</option>
+                  <option>浅色</option>
+                </select>
+              </div>
+            </section>
+            <section class="step">
+              <div class="idx">V-Depth C · 控件态矩阵</div>
+              <div class="state-matrix">
+                <div class="state-swatch">默认<button class="btn btn-primary">生成</button></div>
+                <div class="state-swatch">悬停<button class="btn btn-primary" style="background:var(--accent-hover)">生成</button></div>
+                <div class="state-swatch">禁用 · 未测通<button class="btn btn-primary" disabled>生成</button></div>
+                <div class="state-swatch">加载<button class="btn btn-secondary">测通中…</button></div>
+                <div class="state-swatch">危险<button class="btn btn-danger">取消任务</button></div>
+              </div>
+            </section>
+          </div>
+          <div class="footer-bar">
+            <button type="button" class="btn btn-primary">保存</button>
+            <button type="button" class="btn btn-secondary">测试连接</button>
+            <button type="button" class="btn btn-ghost">清除 Key</button>
+            <button type="button" class="btn btn-ghost">导出环境清单</button>
+            <button type="button" class="btn btn-ghost">导出诊断包</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

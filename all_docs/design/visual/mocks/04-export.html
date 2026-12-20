@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>导出 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .export-grid { grid-template-columns: 1fr; } }
+    .choice {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      cursor: pointer;
+    }
+    .choice.selected {
+      border-color: var(--accent);
+      background: var(--accent-muted);
+    }
+    .choice h2 { margin: 0 0 8px; font-family: var(--font-ui); font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <div class="spacer"></div>
+      <a class="btn btn-ghost" href="01-studio.html">← 返回主台</a>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="nav-item" href="01-studio.html">创作主台</a>
+        <a class="nav-item" href="04-export.html" aria-current="page">导出</a>
+        <a class="nav-item" href="05-settings.html">设置</a>
+      </aside>
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <h1>导出交付</h1>
+            <p class="sub">确认后再跑高清 · 预览图不得冒充 4K</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="export-grid">
+            <div class="choice selected">
+              <h2>屏显 4K</h2>
+              <p style="margin:0;color:var(--text-muted);font-size:13px">长边 3840 px · sRGB · 超分工作流</p>
+            </div>
+            <div class="choice">
+              <h2>印刷最小包</h2>
+              <p style="margin:0;color:var(--text-muted);font-size:13px">按 mm @300dpi + 说明文件（RGB 须印前转换）</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;margin-top:16px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="field">
+                <label>印刷尺寸模板</label>
+                <select>
+                  <option>A4 竖 210×297 mm</option>
+                  <option>A3 竖 297×420 mm</option>
+                  <option>自定义 mm…</option>
+                </select>
+                <span class="hint">预计像素 ≈ 2480 × 3508</span>
+              </div>
+              <div class="field">
+                <label>当前主资产</label>
+                <input value="v3 · assets/raw/…png" readonly />
+              </div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:8px">
+              <button type="button" class="btn btn-primary">开始导出</button>
+              <button type="button" class="btn btn-secondary">打开导出文件夹</button>
+            </div>
+          </div>
+          <h2 style="font-family:var(--font-ui);font-size:14px;margin:28px 0 12px">导出历史</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th class="num">#</th><th>类型</th><th>规格</th><th>时间</th><th>路径</th></tr></thead>
+              <tbody>
+                <tr><td class="num">1</td><td>4K</td><td>长边 3840</td><td>昨天 21:10</td><td>…/exports/v2-4k.png</td></tr>
+                <tr><td class="num">2</td><td>印刷</td><td>A4 @300dpi</td><td>昨天 21:22</td><td>…/exports/v2-a4/ + 说明.txt</td></tr>
+                <tr><td class="num">3</td><td>4K</td><td>长边 3840</td><td>今天 09:01</td><td><span style="color:var(--danger)">文件丢失</span></td></tr>
+                <tr><td class="num">4</td><td>印刷</td><td>A3</td><td>今天 10:15</td><td>…/exports/v3-a3/</td></tr>
+                <tr><td class="num">5</td><td>4K</td><td>长边 3840</td><td>今天 11:02</td><td>…/exports/v3-4k.png</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

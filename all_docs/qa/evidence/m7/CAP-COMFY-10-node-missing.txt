@@ -1,0 +1,2 @@
+﻿PASS CAP-COMFY-10 missing= ['TotallyFakeNode_XFAi_M7']
+{"ok": true, "cap": "CAP-COMFY-10"}

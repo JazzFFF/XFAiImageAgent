@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>演示动线 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .path { counter-reset: step; display: grid; gap: 10px; max-width: 640px; }
+    .path a {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .path a:hover { border-color: var(--accent); }
+    .path a::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent-muted);
+      color: var(--accent);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid; place-items: center;
+    }
+    .path span { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="index.html">总览</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="15-demo-walkthrough.html" aria-current="page">演示动线</a>
+      <a href="01-studio.html">创作</a>
+      <a href="index.html">全集</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">客户演示动线（建议顺序）</h1>
+      <p class="page-desc">按序点开即可讲完 Wave1 主闭环 · 约 5–8 分钟</p>
+      <div class="path">
+        <a href="06-onboarding.html">首次引导测通 <span>连接私有 Comfy</span></a>
+        <a href="07c-project-empty.html">空项目库 → 新建 <span>11 新建表单</span></a>
+        <a href="01b-studio-empty.html">空画布首句生成 <span>再切 01 有图</span></a>
+        <a href="01c-studio-loading.html">生成中进度 <span>可取消</span></a>
+        <a href="01d-studio-mask.html">蒙版局部重绘 <span>CHAT-06</span></a>
+        <a href="02-queue.html">队列单执行 <span>再看 02b 空闲</span></a>
+        <a href="03-versions.html">版本回退 <span>时间线</span></a>
+        <a href="04-export.html">导出 4K <span>再看 04b 印刷</span></a>
+        <a href="05-settings.html">连接三步 + 控件态 <span>B-Model</span></a>
+        <a href="08-overlays.html">退出确认浮层 <span>R6</span></a>
+        <a href="12-health.html">健康检查 <span>PRIV</span></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

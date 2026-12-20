@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浮层合集 · 方案2（补全）</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .stage { position: relative; min-height: calc(100vh - 52px - 44px); background: var(--bg-app); }
+    .backdrop {
+      position: absolute; inset: 0;
+      background: rgba(18, 21, 26, 0.35);
+      display: grid; place-items: center;
+    }
+    .modal {
+      width: min(400px, 92vw);
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .dropdown {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      width: 200px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+    .dropdown button {
+      display: block; width: 100%; text-align: left;
+      padding: 10px 12px; border: none; background: transparent;
+      cursor: pointer; font-size: 13px;
+    }
+    .dropdown button:hover { background: var(--accent-muted); color: var(--accent); }
+    .toast {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      z-index: 3;
+      max-width: 280px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="index.html">总览</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="01-studio.html">创作</a>
+      <a href="08-overlays.html" aria-current="page">浮层</a>
+    </nav>
+    <div class="stage">
+      <div class="dropdown" aria-label="视图菜单展开">
+        <button type="button">创作台</button>
+        <button type="button">任务队列</button>
+        <button type="button">版本轨</button>
+        <button type="button">交付导出…</button>
+        <button type="button">设置</button>
+      </div>
+      <div class="backdrop">
+        <div class="modal" role="dialog" aria-labelledby="t">
+          <h2 id="t" style="margin:0 0 8px;font-family:var(--font-ui);font-size:18px;letter-spacing:-0.02em">任务尚未结束</h2>
+          <p style="margin:0 0 20px;color:var(--text-muted);font-size:14px">退出前选择：等待完成、中止后退出，或取消。</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="btn btn-primary">等完再退出</button>
+            <button type="button" class="btn btn-danger">中止并退出</button>
+            <button type="button" class="btn btn-ghost">取消</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast">已取消 job_1a2b · 主资产未变更</div>
+    </div>
+  </div>
+</body>
+</html>

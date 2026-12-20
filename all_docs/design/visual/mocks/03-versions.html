@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>历史版本 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .vcard {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .vcard.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .vthumb {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #2a3340, #151618);
+    }
+    .vmeta { padding: 10px; font-size: 12px; }
+    .view-toggle button[aria-pressed="true"] {
+      background: var(--accent-muted);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <nav><button type="button">文件</button><button type="button">编辑</button><button type="button" aria-current="true">视图</button></nav>
+      <div class="spacer"></div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="section-label">工作区</div>
+        <a class="nav-item" href="01-studio.html">创作主台</a>
+        <a class="nav-item" href="02-queue.html">任务队列</a>
+        <a class="nav-item" href="03-versions.html" aria-current="page">历史版本</a>
+        <a class="nav-item" href="04-export.html">导出</a>
+        <a class="nav-item" href="05-settings.html">设置</a>
+      </aside>
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb"><a href="01-studio.html">← 返回创作主台</a></div>
+            <h1>历史版本</h1>
+            <p class="sub">成功版本可设为主图并继续改 · 失败任务不进入可选列表</p>
+          </div>
+        </div>
+        <div class="content">
+          <div class="toolbar-row">
+            <input placeholder="搜索提示词 / 种子" style="min-width:200px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;padding:8px 10px" />
+            <button type="button" class="btn btn-secondary">高级搜索</button>
+            <div class="view-toggle" style="display:flex;gap:4px;margin-left:8px">
+              <button type="button" class="btn btn-ghost" aria-pressed="true">卡片</button>
+              <button type="button" class="btn btn-ghost" aria-pressed="false">表格</button>
+            </div>
+            <button type="button" class="btn btn-ghost">列设置</button>
+            <div style="flex:1"></div>
+            <span style="color:var(--text-faint);font-size:12px">共 6 个成功版本</span>
+          </div>
+          <div class="cards">
+            <div class="vcard current"><div class="vthumb"></div><div class="vmeta"><strong>v3 · 当前</strong><br/>种子 482910<br/><button class="btn btn-primary" style="margin-top:8px;width:100%">已是主图</button></div></div>
+            <div class="vcard"><div class="vthumb" style="filter:brightness(0.85)"></div><div class="vmeta"><strong>v2</strong><br/>种子 482910<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+            <div class="vcard"><div class="vthumb" style="filter:hue-rotate(20deg)"></div><div class="vmeta"><strong>v1</strong><br/>种子 110022<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+            <div class="vcard"><div class="vthumb" style="filter:saturate(1.2)"></div><div class="vmeta"><strong>v0</strong><br/>种子 998877<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+            <div class="vcard"><div class="vthumb"></div><div class="vmeta"><strong>v-1 分支</strong><br/>种子 554433<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+            <div class="vcard"><div class="vthumb" style="opacity:0.9"></div><div class="vmeta"><strong>导出前备份</strong><br/>种子 482910<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+          </div>
+          <div class="toolbar-row" style="margin-top:16px;justify-content:flex-end">
+            <button class="btn btn-ghost">上一页</button>
+            <span style="color:var(--text-muted)">1 / 1</span>
+            <button class="btn btn-ghost">下一页</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

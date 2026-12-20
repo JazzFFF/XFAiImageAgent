@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>首次引导 · XFAiImageAgent</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .wizard {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .step-dot {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .step-dot span {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+    .step-dot span.on { background: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">XFAi Image</span>
+      <div class="spacer"></div>
+      <a class="btn btn-ghost" href="01-studio.html">跳过引导</a>
+    </header>
+    <main class="main" style="grid-column:1/-1">
+      <div class="content">
+        <div class="wizard">
+          <div class="step-dot">
+            <span class="on"></span><span class="on"></span><span></span><span></span>
+          </div>
+          <h1 style="font-family:var(--font-ui);font-size:24px;margin:0 0 8px">连接本地 ComfyUI</h1>
+          <p style="color:var(--text-muted);margin:0 0 24px">私有化出图不依赖云。请确认本机或内网已启动 Comfy，然后测通。</p>
+          <div class="card" style="padding:24px">
+            <ol style="margin:0;padding-left:18px;color:var(--text-muted);line-height:1.8">
+              <li>安装并启动 ComfyUI（自备）</li>
+              <li>确认地址，默认 <code style="color:var(--accent)">http://127.0.0.1:8188</code></li>
+              <li>点击测通；失败时查看可读原因</li>
+              <li>选择钉扎工作流包</li>
+            </ol>
+            <div class="field" style="margin-top:20px">
+              <label>Base URL</label>
+              <input value="http://127.0.0.1:8188" />
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px">
+              <button type="button" class="btn btn-primary">测通并继续</button>
+              <a class="btn btn-secondary" href="05-settings.html">打开完整设置</a>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text-faint);margin-top:16px">跳过引导后仍可进入主台，但未测通时「生成」为禁用态（见设置页控件矩阵）。</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

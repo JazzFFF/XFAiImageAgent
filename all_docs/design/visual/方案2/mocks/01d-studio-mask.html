@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>蒙版局部重绘 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .mask-overlay {
+      position: absolute;
+      width: min(46vw, 420px);
+      aspect-ratio: 3/4;
+      border-radius: 2px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 58% 32%, rgba(13,92,99,0.45) 0 40px, transparent 42px),
+        linear-gradient(165deg, rgba(143,163,181,0.3), rgba(30,38,46,0.2));
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <span class="pill pill-run">蒙版模式</span>
+        <a class="btn btn-ghost" href="01-studio.html">退出蒙版</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html" aria-current="page">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="workspace">
+      <div class="canvas-col">
+        <div class="canvas-stage">
+          <div style="position:absolute;left:16px;top:16px;display:flex;gap:6px;z-index:2">
+            <button type="button" class="btn btn-primary">画笔</button>
+            <button type="button" class="btn btn-secondary">橡皮</button>
+            <button type="button" class="btn btn-ghost">清除蒙版</button>
+          </div>
+          <div class="frame">底图 v3</div>
+          <div class="mask-overlay"></div>
+          <div style="position:absolute;right:16px;bottom:16px;font-size:12px;background:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:4px;color:var(--text-muted)">
+            青色区域 = 将重绘 · 无蒙版不可提交 inpaint
+          </div>
+        </div>
+        <div class="chat-dock">
+          <div class="chat-stream">
+            <div class="bubble me">只改招牌区域的灯光颜色</div>
+            <div class="bubble">已检测到蒙版 · 将走 inpaint 工作流</div>
+          </div>
+          <div class="compose-box">
+            <textarea>招牌改为暖黄霓虹，保持字体轮廓</textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="pill pill-ok">蒙版已绘</span>
+              <div style="flex:1"></div>
+              <button type="button" class="btn btn-primary">局部重绘</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="rail">
+        <h3>局部重绘</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px">缺蒙版时按钮应拒绝并提示（TR-CHAT），不静默转全局。</p>
+        <button type="button" class="btn btn-secondary" style="width:100%;margin-bottom:8px" disabled>局部重绘（无蒙版·禁用示范）</button>
+        <a class="btn btn-ghost" style="width:100%" href="09-states.html">更多状态</a>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

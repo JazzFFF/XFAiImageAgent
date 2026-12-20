@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>健康检查 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="05-settings.html">← 设置</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="05-settings.html">设置</a>
+      <a href="12-health.html" aria-current="page">健康检查</a>
+      <a href="13-about.html">关于</a>
+    </nav>
+    <div class="page" style="max-width:640px">
+      <h1 class="page-title">健康检查</h1>
+      <p class="page-desc">TR-PRIV · 一键探测 Comfy / 磁盘 / GPU（若可得）</p>
+      <div style="margin-bottom:16px">
+        <button type="button" class="btn btn-primary">重新检查</button>
+        <button type="button" class="btn btn-secondary">导出环境清单</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>检查项</th><th>结果</th><th>详情</th></tr></thead>
+          <tbody>
+            <tr><td>Comfy 可达</td><td><span class="pill pill-ok">通过</span></td><td>127.0.0.1:8188</td></tr>
+            <tr><td>库根可写</td><td><span class="pill pill-ok">通过</span></td><td>D:\XFAiImageAgent-data</td></tr>
+            <tr><td>GPU</td><td><span class="pill pill-ok">可见</span></td><td>示例 RTX · 24GB</td></tr>
+            <tr><td>钉扎工作流</td><td><span class="pill pill-ok">齐全</span></td><td>studio-flux-v2</td></tr>
+            <tr><td>磁盘空间</td><td><span class="pill pill-wait">警告</span></td><td>剩余 &lt; 10GB（示例）</td></tr>
+            <tr><td>公网出图 SDK</td><td><span class="pill pill-ok">未加载</span></td><td>符合私有化默认</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

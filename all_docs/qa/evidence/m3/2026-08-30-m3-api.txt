@@ -1,0 +1,15 @@
+﻿M3 verification 2026-08-30
+
+img2img:
+- job=392bfae7d953417e98b3a88af76e8f3d success workflow=img2img_v1
+- asset from source e4b16ab4…
+
+inpaint:
+- MASK_REQUIRED without mask_id: PASS (API)
+- NO_ASSET without current: PASS
+- with mask afa49f79… job=df3eb1c6… success workflow=inpaint_v1
+
+versions:
+- list count>=6; set-current ok to e4b16ab4…
+
+FAILED versions cannot set: assets only created on success (enforced in set_current_asset_checked)

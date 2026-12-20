@@ -1,0 +1,13 @@
+M6 API evidence
+health.version=0.6.0 overall_ok=False
+  - comfy | fail | 无法连接 ComfyUI（连接被拒绝或未启动） · http://127.0.0.1:8000
+  - disk | ok | 可写 · 路径 <PROJECT_ROOT>\data · 剩余 80.1 GB
+  - gpu | fail | 不可见（Comfy 未通）
+  - workflows | ok | 齐全
+  - cloud_sdk | ok | 未加载
+env_export.path=<PROJECT_ROOT>\data\exports\env-20260830-231658.json
+PATH_PERMISSION={"ok": false, "error": {"code": "PATH_PERMISSION", "message": "无法使用该路径：Z:\\no_such_drive_xfai_m6（[WinError 3] 系统找不到指定的路径。: 'Z:\\\\'）。请检查盘符是否存在、是否只读。"}}
+projects_M6Iso.total=2
+  - 987abb47e288 name=M6Iso-B root=<PROJECT_ROOT>\data\projects\987abb47e288
+  - 4990e098bc98 name=M6Iso-A root=<PROJECT_ROOT>\data\projects\4990e098bc98
+PRIV-01 PASS: orch pyproject + ui package.json 无公网出图 SDK

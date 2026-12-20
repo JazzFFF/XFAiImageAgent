@@ -1,0 +1,10 @@
+{
+  "_meta": {
+    "id": "export_local_v1",
+    "kind": "export",
+    "note": "Wave1 交付：编排侧 Lanczos 真像素放大（非仅改 DPI）。4K 长边 3840；印刷 mm×300dpi/25.4 + 说明.txt"
+  },
+  "method": "pillow_lanczos",
+  "screen_long_edge": 3840,
+  "print_dpi": 300
+}

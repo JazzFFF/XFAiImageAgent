@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>导出 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .steps3 .panel { cursor: pointer; }
+    .steps3 .panel.on { border-color: var(--accent); background: var(--accent-muted); }
+    @media (max-width:800px){ .steps3{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right">
+        <a class="btn btn-ghost" href="04b-export-print.html">印刷路径</a>
+        <a class="btn btn-ghost" href="01-studio.html">← 创作</a>
+      </div>
+    </header>
+    <nav class="modetabs">
+      <a href="07-project-library.html">项目</a>
+      <a href="01-studio.html">创作</a>
+      <a href="02-queue.html">队列</a>
+      <a href="03-versions.html">版本</a>
+      <a href="04-export.html" aria-current="page">交付</a>
+      <a href="05-settings.html">设置</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">交付导出</h1>
+      <p class="page-desc">分步确认 · 预览不得冒充 4K · 印刷附说明文件</p>
+      <div class="steps3">
+        <div class="panel on"><strong style="font-family:var(--font-ui)">1 · 类型</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">屏显 4K（长边 3840）</p></div>
+        <div class="panel"><strong style="font-family:var(--font-ui)">2 · 规格</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">或选印刷 A4/A3 @300dpi</p></div>
+        <div class="panel"><strong style="font-family:var(--font-ui)">3 · 执行</strong><p style="margin:8px 0 0;font-size:13px;color:var(--text-muted)">入队超分 / 写说明包</p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="max-width:320px">
+          <label>印刷模板（若选印刷）</label>
+          <select><option>A4 竖</option><option>A3 竖</option><option>自定义 mm</option></select>
+          <span style="font-size:12px;color:var(--text-faint)">约 2480×3508 px</span>
+        </div>
+        <button type="button" class="btn btn-primary">开始导出</button>
+        <button type="button" class="btn btn-secondary">打开文件夹</button>
+      </div>
+      <h2 style="font-family:var(--font-ui);font-size:14px;margin:28px 0 12px">历史</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th class="num">#</th><th>类型</th><th>规格</th><th>时间</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>4K</td><td>3840 长边</td><td>今天 11:02</td><td>…/exports/v3-4k.png</td></tr>
+            <tr><td class="num">2</td><td>印刷</td><td>A4</td><td>今天 10:15</td><td>…/v3-a4/ + 说明.txt</td></tr>
+            <tr><td class="num">3</td><td>4K</td><td>3840</td><td>昨天</td><td style="color:var(--danger)">丢失</td></tr>
+            <tr><td class="num">4</td><td>印刷</td><td>A3</td><td>昨天</td><td>…/v2-a3/</td></tr>
+            <tr><td class="num">5</td><td>4K</td><td>3840</td><td>08-28</td><td>…/v1-4k.png</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

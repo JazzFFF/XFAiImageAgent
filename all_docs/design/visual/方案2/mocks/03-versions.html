@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>版本 · 方案2</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .timeline { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .node {
+      flex: 0 0 150px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .node.cur { border-color: var(--accent); outline: 2px solid var(--accent-muted); }
+    .node .t { height: 180px; background: linear-gradient(160deg,#9aadb8,#2f3b44); }
+    .node .m { padding: 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="mark">XF</span> Image Agent</div>
+      <div class="right"><a class="btn btn-ghost" href="01-studio.html">← 回创作</a></div>
+    </header>
+    <nav class="modetabs">
+      <a href="01-studio.html">创作</a>
+      <a href="03-versions.html" aria-current="page">版本</a>
+      <a href="04-export.html">交付</a>
+    </nav>
+    <div class="page">
+      <h1 class="page-title">版本轨</h1>
+      <p class="page-desc">横向时间线浏览 · 设为主图后回创作台继续改</p>
+      <div class="toolbar">
+        <input placeholder="种子 / 提示词" style="padding:8px 12px;border:1px solid var(--border);border-radius:4px;min-width:200px" />
+        <div class="seg">
+          <button type="button" aria-pressed="true">时间线</button>
+          <button type="button" aria-pressed="false">表格</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="node"><div class="t"></div><div class="m"><strong>v0</strong><br/>998877<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+        <div class="node"><div class="t" style="filter:saturate(1.2)"></div><div class="m"><strong>v1</strong><br/>110022<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+        <div class="node"><div class="t" style="filter:brightness(0.9)"></div><div class="m"><strong>v2</strong><br/>482910<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+        <div class="node cur"><div class="t"></div><div class="m"><strong>v3 · 当前</strong><br/>482910<br/><button class="btn btn-primary" style="margin-top:8px;width:100%">已是主图</button></div></div>
+        <div class="node"><div class="t" style="opacity:0.85"></div><div class="m"><strong>分支</strong><br/>554433<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+        <div class="node"><div class="t" style="filter:contrast(1.1)"></div><div class="m"><strong>导出前</strong><br/>482910<br/><button class="btn btn-secondary" style="margin-top:8px;width:100%">设为主图</button></div></div>
+      </div>
+
+      <h2 style="font-family:var(--font-ui);font-size:14px;margin:28px 0 12px">表格视图（同数据）</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th class="num">#</th><th>版本</th><th>种子</th><th>类型</th><th>时间</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>v3 当前</td><td>482910</td><td>img2img</td><td>今天 11:02</td><td><button class="btn btn-ghost">详情</button></td></tr>
+            <tr><td class="num">2</td><td>v2</td><td>482910</td><td>txt2img</td><td>今天 10:40</td><td><button class="btn btn-secondary">设为主图</button></td></tr>
+            <tr><td class="num">3</td><td>v1</td><td>110022</td><td>txt2img</td><td>昨天</td><td><button class="btn btn-secondary">设为主图</button></td></tr>
+            <tr><td class="num">4</td><td>v0</td><td>998877</td><td>txt2img</td><td>昨天</td><td><button class="btn btn-secondary">设为主图</button></td></tr>
+            <tr><td class="num">5</td><td>分支</td><td>554433</td><td>inpaint</td><td>08-28</td><td><button class="btn btn-secondary">设为主图</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-faint);margin-top:12px">失败任务不出现在「可设为主图」列表（见需求 TR-CHAT）。</p>
+    </div>
+  </div>
+</body>
+</html>
